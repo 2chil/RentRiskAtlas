@@ -106,6 +106,10 @@ index.html  about.html  methodology.html  privacy.html  terms.html  404.html
   209 HTML pages; all titles 55–65 chars and descriptions 140–160 chars; 208 sitemap URLs.
 - `scripts/smoke_test.py`: **58 / 58 checks passed** (desktop 1280×900 + mobile 390×844), zero
   console errors, zero page-level horizontal overflow on mobile.
+- `scripts/verify_live.py` (deployed site): **62 / 62 checks passed** — 19 representative pages
+  byte-match the local build at https://runlocaltools.com/RentRiskAtlas/, assets/data/sitemap
+  served, legacy `2chil.github.io/RentRiskAtlas/` 301-redirects to the live URL, HTTP → HTTPS,
+  live explorer loads 3,144 counties and search works with zero console errors.
 - Spot checks: Los Angeles County, CA (06037) FY2027 2BR FMR **$2,964**, NRI risk score **100.0
   Very High**, EAL **$7,601,846,373**; Cook County, IL (17031) $2,011 / 100.0 / $2,424,304,449;
   Harris County, TX (48201) $1,497 / 99.9 / $2,217,702,383.
