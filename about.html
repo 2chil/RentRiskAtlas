@@ -3,23 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="assets/ga-init.js"></script>
 <title>About RentRiskAtlas | US County Rent &amp; Hazard Data Project</title>
 <meta name="description" content="Independent US county database: HUD Fair Market Rents (FY2027) and FEMA National Risk Index (Dec 2025) for 3,144 counties. Not affiliated with HUD or FEMA.">
-<link rel="canonical" href="https://runlocaltools.com/RentRiskAtlas/about.html">
+<link rel="canonical" href="https://rentriskatlas.runlocaltools.com/about.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b3b5c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RentRiskAtlas">
 <meta property="og:title" content="About RentRiskAtlas | US County Rent &amp; Hazard Data Project">
 <meta property="og:description" content="Independent US county database: HUD Fair Market Rents (FY2027) and FEMA National Risk Index (Dec 2025) for 3,144 counties. Not affiliated with HUD or FEMA.">
-<meta property="og:url" content="https://runlocaltools.com/RentRiskAtlas/about.html">
-<meta property="og:image" content="https://runlocaltools.com/RentRiskAtlas/assets/og-image.png">
+<meta property="og:url" content="https://rentriskatlas.runlocaltools.com/about.html">
+<meta property="og:image" content="https://rentriskatlas.runlocaltools.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runlocaltools.com/RentRiskAtlas/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://runlocaltools.com/RentRiskAtlas/about.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rentriskatlas.runlocaltools.com/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://rentriskatlas.runlocaltools.com/about.html"}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -64,7 +66,7 @@
 <h2>How the site is built</h2>
 <p>Every figure is read directly from the federal source files by Python scripts in the repository — no manual entry, no estimates, no synthetic data. The scripts download the files, aggregate HUD's county and New England town rows to county-equivalents by FIPS code, match them to FEMA's county records, run integrity checks (3,144 of 3,144 counties matched, no missing core values, spot checks against the source files) and generate every page as static HTML plus a sharded JSON search index. If HUD or FEMA publishes a new file, the entire site can be rebuilt with one command. Details: <a href="methodology.html">Methodology &amp; data sources</a>.</p>
 <h2>How to cite</h2>
-<p class="small">RentRiskAtlas (2026). <em>US County Rent &amp; Natural Hazard Risk Database</em> [FY2027 HUD Fair Market Rents; FEMA National Risk Index v1.20, December 2025]. https://runlocaltools.com/RentRiskAtlas/</p>
+<p class="small">RentRiskAtlas (2026). <em>US County Rent &amp; Natural Hazard Risk Database</em> [FY2027 HUD Fair Market Rents; FEMA National Risk Index v1.20, December 2025]. https://rentriskatlas.runlocaltools.com/</p>
 <p class="small">Primary sources: U.S. Department of Housing and Urban Development, FY 2027 Fair Market Rents, County Level Data (FY27_FMRs.xlsx), effective October 1, 2026, <a href="https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx" rel="noopener">https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx</a>; Federal Emergency Management Agency, National Risk Index v1.20 (December 2025), NRI_Table_Counties.csv, <a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip" rel="noopener">https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip</a>.</p>
 <h2>Corrections and contact</h2>
 <p>Found a value that does not match the source file? Open an issue in the <a href="https://github.com/2chil/RentRiskAtlas" rel="noopener">GitHub repository</a> with the county FIPS code and the source file you checked. The repository also holds the build scripts and the exact file versions used for this build (December 25, 2026).</p>
@@ -115,6 +117,7 @@
     </div>
   </div>
 </footer>
+<script src="assets/consent.js" defer></script>
 
 </body>
 </html>

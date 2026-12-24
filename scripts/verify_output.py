@@ -270,12 +270,21 @@ def main():
     canon_counts = Counter()
     title_bad, desc_bad, h1_bad, canon_bad, ld_bad, link_bad = [], [], [], [], [], []
     index_href_bad, abs_href_bad, adsense = [], [], []
+    ga_missing, csp_bad, ga_id_bad = [], [], []
+    CSP_REQUIRED = ("script-src 'self' https://www.googletagmanager.com",
+                    "connect-src 'self' https://www.google-analytics.com",
+                    "default-src 'self'", "object-src 'none'")
     for p in pages:
         rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
         h = open(p, encoding="utf-8").read()
         pr = P()
         pr.feed(h)
         parsed[rel] = pr
+        if ("assets/ga-init.js" not in h or "assets/consent.js" not in h
+                or "G-MY6WX80BKC" not in open(os.path.join(ROOT, "assets", "ga-init.js"), encoding="utf-8").read()):
+            ga_missing.append(rel)
+        if not all(token in h for token in CSP_REQUIRED) or "Content-Security-Policy" not in h:
+            csp_bad.append(rel)
         if rel == "404.html":
             continue
         if not (55 <= len(pr.title) <= 65):
@@ -313,6 +322,8 @@ def main():
     check("no href points at index.html", not index_href_bad, index_href_bad[:5])
     check("no root-absolute hrefs (except 404 page)", not abs_href_bad, abs_href_bad[:5])
     check("no AdSense / ad scripts present", not adsense, adsense[:5])
+    check("all pages: GA4 ga-init.js + consent.js present", not ga_missing, ga_missing[:5])
+    check("all pages: CSP allows GA4 only (googletagmanager + google-analytics)", not csp_bad, csp_bad[:5])
 
     # link resolution
     def target_path(src_rel, href):
@@ -431,7 +442,12 @@ def main():
     check("sitemap: all URLs resolve and count == 208", not sm_bad and len(locs) == 208, (len(locs), sm_bad[:3]))
     robots = open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read()
     check("robots.txt references sitemap", (site_url + "sitemap.xml") in robots, robots[:120])
-    for asset in ["assets/style.css", "assets/app.js", "assets/favicon.svg", "assets/og-image.png", ".nojekyll",
+    host = site_url.split("//", 1)[1].split("/", 1)[0]
+    cname_path = os.path.join(ROOT, "CNAME")
+    check("CNAME file matches site_url host", os.path.exists(cname_path) and open(cname_path, encoding="utf-8").read().strip() == host,
+          open(cname_path, encoding="utf-8").read().strip() if os.path.exists(cname_path) else "missing")
+    for asset in ["assets/style.css", "assets/app.js", "assets/favicon.svg", "assets/og-image.png",
+                  "assets/ga-init.js", "assets/consent.js", ".nojekyll",
                   "data/manifest.json", "data/counties-full.json"]:
         check("asset exists: " + asset, os.path.exists(os.path.join(ROOT, asset)), asset)
 

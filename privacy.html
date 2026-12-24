@@ -3,23 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy: No Accounts, No Tracking | RentRiskAtlas</title>
-<meta name="description" content="RentRiskAtlas privacy policy: no accounts, no cookies set by us, no analytics or ad scripts, no personal data collected. Hosting and external links explained.">
-<link rel="canonical" href="https://runlocaltools.com/RentRiskAtlas/privacy.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<script src="assets/ga-init.js"></script>
+<title>Privacy Policy: Consent-Based Analytics, No Ads | RentRiskAtlas</title>
+<meta name="description" content="RentRiskAtlas privacy policy: no accounts, no ads. Google Analytics 4 runs only if you accept cookies (Consent Mode v2, denied by default). Hosting explained.">
+<link rel="canonical" href="https://rentriskatlas.runlocaltools.com/privacy.html">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0b3b5c">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RentRiskAtlas">
-<meta property="og:title" content="Privacy Policy: No Accounts, No Tracking | RentRiskAtlas">
-<meta property="og:description" content="RentRiskAtlas privacy policy: no accounts, no cookies set by us, no analytics or ad scripts, no personal data collected. Hosting and external links explained.">
-<meta property="og:url" content="https://runlocaltools.com/RentRiskAtlas/privacy.html">
-<meta property="og:image" content="https://runlocaltools.com/RentRiskAtlas/assets/og-image.png">
+<meta property="og:title" content="Privacy Policy: Consent-Based Analytics, No Ads | RentRiskAtlas">
+<meta property="og:description" content="RentRiskAtlas privacy policy: no accounts, no ads. Google Analytics 4 runs only if you accept cookies (Consent Mode v2, denied by default). Hosting explained.">
+<meta property="og:url" content="https://rentriskatlas.runlocaltools.com/privacy.html">
+<meta property="og:image" content="https://rentriskatlas.runlocaltools.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://runlocaltools.com/RentRiskAtlas/"}, {"@type": "ListItem", "position": 2, "name": "Privacy", "item": "https://runlocaltools.com/RentRiskAtlas/privacy.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://rentriskatlas.runlocaltools.com/"}, {"@type": "ListItem", "position": 2, "name": "Privacy", "item": "https://rentriskatlas.runlocaltools.com/privacy.html"}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,16 +45,20 @@
 <div class="page-head"><div class="container"><h1>Privacy Policy</h1><p class="lead">Last updated: December 25, 2026</p></div></div>
 <div class="container narrow"><div class="prose" style="margin-top:18px">
 <h2>The short version</h2>
-<p>RentRiskAtlas is a static website. <strong>It does not have accounts, does not set cookies, does not run analytics or advertising scripts, and does not collect, store or sell personal information.</strong> You do not need to sign in or enter any personal details to use any part of the site.</p>
+<p>RentRiskAtlas is a static website. <strong>It does not have accounts, shows no advertising, does not sell or share personal information, and does not collect personal details.</strong> You do not need to sign in or enter any personal details to use any part of the site. With your consent only, we use Google Analytics 4 to count page visits — consent is denied by default (see <a href="#cookies">Cookies, analytics and Consent Mode v2</a>).</p>
 <h2>What happens when you use the site</h2>
 <ul>
   <li><strong>Static pages and data files:</strong> every page and data file (including the county search JSON) is a plain file served from GitHub Pages (GitHub, Inc.). Your browser downloads it directly; no application server of ours receives your request, and the county search runs entirely in your browser.</li>
   <li><strong>Hosting logs:</strong> like any website host, GitHub may record standard technical request data (such as IP address, browser type, time of request) to operate and secure its service. That is governed by GitHub's own privacy statement; RentRiskAtlas does not receive or keep those logs.</li>
-  <li><strong>No cookies or local storage:</strong> the site does not set cookies and does not write to your browser's local storage. Search filters are kept only in the page address while you are on the explorer.</li>
+  <li><strong>County explorer searches:</strong> what you search, filter, sort or compare on the <a href="./">county explorer</a> runs only in your browser. While you are on the explorer the current filter is kept in the page address (for example <code>?st=TX&amp;q=Harris</code>) so the view can be bookmarked; the query string is never sent to Google Analytics because the analytics configuration uses the page path only (see below).</li>
+  <li><strong>Cookies and local storage:</strong> the site sets no cookies of its own. Your consent choice (<code>granted</code> or <code>denied</code>) is saved in your browser's local storage under the key <code>rentriskatlas_consent</code> so the banner is not shown on every page. If you accept analytics, Google Analytics sets its own first-party cookies (<code>_ga</code>, <code>_ga_*</code>).</li>
   <li><strong>Downloaded data:</strong> the dataset files are public; downloading one leaves no record with us.</li>
 </ul>
-<h2>Advertising and analytics</h2>
-<p>The site currently shows no advertising and includes no analytics, tag manager, pixel or social-media tracking code. If advertising (for example Google AdSense) or measurement tools are added in the future, this policy will be updated before they are enabled, with the provider's cookie and data details and any choices available to you. Advertising space on the layout is reserved but empty today.</p>
+<h2 id="cookies">Cookies, analytics and Consent Mode v2</h2>
+<p>RentRiskAtlas uses <strong>Google Analytics 4</strong> (measurement ID <code>G-MY6WX80BKC</code>) only to understand how many people visit the pages and which pages are used. Google Consent Mode v2 is set to <strong>denied</strong> by default (<code>analytics_storage: denied</code>, plus ad storage, ad user data and ad personalization set to denied). Nothing is measured until you press <strong>Accept</strong> in the cookie banner; if you decline, no analytics cookies are set and no analytics hit is sent.</p>
+<p>If you accept, Google Analytics receives a page view for the page you open. The address is sent <strong>without the query string or fragment</strong> — the analytics configuration sets <code>page_location</code> to the page path only, so county search terms, state/rent filters and anything else you typed are never included. Alongside the page path, Google receives the page title, the referring page, browser and device information and an approximate location derived from your IP address. Enhanced measurement is turned off, so no scroll, outbound-click, file-download or site-search events are collected, and RentRiskAtlas fires no custom events. Pumping the county explorer, downloading the public JSON dataset and the pages you visit in your browser send nothing beyond that page view.</p>
+<p>Your choice is stored in your browser's <code>localStorage</code> under <code>rentriskatlas_consent</code> (<code>granted</code> or <code>denied</code>). You can change or withdraw it at any time with the <strong>Cookie settings</strong> link in the footer, or clear the analytics cookies in your browser's site-data controls. Google's handling of data is described in the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.</p>
+<p>The site currently shows no advertising and includes no advertising, pixel or social-media tracking script. Advertising space on the layout is reserved but empty today. If advertising (for example Google AdSense) is added after approval, this policy will be updated before it is enabled, with the provider's cookie and data details and any choices available to you.</p>
 <h2>External links</h2>
 <p>Pages link to external sites such as huduser.gov, fema.gov, floodsmart.gov, ready.gov, github.com and related tools (LeaseOrbit, StormOrbit). Once you follow such a link, the destination site's own privacy policy applies; this policy covers only RentRiskAtlas.</p>
 <h2>Children</h2>
@@ -60,7 +66,7 @@
 <h2>Changes</h2>
 <p>Material changes to this policy will be published on this page with a new “last updated” date.</p>
 <h2>Questions</h2>
-<p>Because the site collects no personal data, there is no personal profile to access, correct or delete. For general questions or corrections you can open an issue in the <a href="https://github.com/2chil/RentRiskAtlas" rel="noopener">GitHub repository</a>.</p>
+<p>Because the site collects no personal details, there is no personal profile to access, correct or delete. For general questions or corrections you can open an issue in the <a href="https://github.com/2chil/RentRiskAtlas" rel="noopener">GitHub repository</a>.</p>
 </div></div>
 
 </main>
@@ -106,6 +112,7 @@
     </div>
   </div>
 </footer>
+<script src="assets/consent.js" defer></script>
 
 </body>
 </html>

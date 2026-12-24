@@ -50,6 +50,43 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+GA_STUB = "/* gtag.js stub for the offline local smoke test */ window.dataLayer = window.dataLayer || [];"
+
+
+def _ga_stub(route):
+    route.fulfill(status=200, content_type="application/javascript", body=GA_STUB)
+
+
+DATALAYER_JS = """() => {
+    const out = { consent: null, update: null, config: null, configs: [] };
+    (window.dataLayer || []).forEach(a => {
+        const arr = Array.from(a);
+        if (arr[0] === 'consent' && arr[1] === 'default') out.consent = arr[2];
+        if (arr[0] === 'consent' && arr[1] === 'update') out.update = arr[2];
+        if (arr[0] === 'config') { out.config = arr[2] || null; out.configs.push([arr[1], arr[2] || null]); }
+    });
+    return out;
+}"""
+
+
+def wait_for_js(page, expr, timeout=5000, interval=100):
+    """Poll a JavaScript expression with page.evaluate.
+
+    Playwright's wait_for_function compiles its predicate with eval(), which the
+    site's Content-Security-Policy (no 'unsafe-eval') correctly blocks."""
+    deadline = time.time() + timeout / 1000.0
+    last_err = None
+    while True:
+        try:
+            if page.evaluate("() => (" + expr + ")"):
+                return
+        except Exception as e:  # page still navigating
+            last_err = e
+        if time.time() > deadline:
+            raise TimeoutError("wait_for_js timeout: " + expr[:120] + " :: " + repr(last_err))
+        page.wait_for_timeout(interval)
+
+
 def main():
     port = free_port()
     handler = functools.partial(Quiet, directory=ROOT)
@@ -60,9 +97,13 @@ def main():
     base = "http://127.0.0.1:%d" % port
     print("serving", ROOT, "at", base)
 
+    with open(os.path.join(ROOT, "build", "dataset.json"), encoding="utf-8") as fh:
+        site_url = json.load(fh)["meta"]["site_url"]
+
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        ctx.route("https://www.googletagmanager.com/**", _ga_stub)
         page = ctx.new_page()
         console_errors = []
         page_errors = []
@@ -73,7 +114,7 @@ def main():
 
         # ---------- home page ----------
         page.goto(base + "/", wait_until="domcontentloaded")
-        page.wait_for_function("document.querySelectorAll('#ex-tbody tr').length >= 50 && document.getElementById('ex-status').textContent.includes('3,144')", timeout=20000)
+        wait_for_js(page, "document.querySelectorAll('#ex-tbody tr').length >= 50 && document.getElementById('ex-status').textContent.includes('3,144')", 20000)
         txt = page.inner_text("#ex-status")
         check("home: explorer loads 3,144 counties", "3,144 of 3,144" in txt, txt)
         check("home: first page shows 50 rows", page.locator("#ex-tbody tr").count() == 50, page.locator("#ex-tbody tr").count())
@@ -83,9 +124,34 @@ def main():
         check("home: no page errors on load", len(page_errors) == 0, page_errors[:3])
         check("home: no failed requests", len(failed_requests) == 0, failed_requests[:3])
 
+        # GA4 Consent Mode v2 + consent banner
+        check("consent: banner visible on first visit", page.locator("#cookie-banner.is-open").count() == 1, page.locator("#cookie-banner").count())
+        dl = page.evaluate(DATALAYER_JS)
+        check("GA4: consent default is denied for all storage types",
+              dl["consent"] == {"ad_storage": "denied", "ad_user_data": "denied", "ad_personalization": "denied", "analytics_storage": "denied", "wait_for_update": 500},
+              dl["consent"])
+        check("GA4: config uses G-MY6WX80BKC with path-only page_location",
+              bool(dl["configs"]) and dl["configs"][-1][0] == "G-MY6WX80BKC" and dl["configs"][-1][1].get("page_location") == base + "/",
+              dl["configs"][-1] if dl["configs"] else None)
+        check("GA4: no cookie/analytics hit before consent", len(ctx.cookies()) == 0, [c["name"] for c in ctx.cookies()])
+        page.click('#cookie-banner [data-consent-choice="granted"]')
+        page.wait_for_timeout(350)
+        check("consent: Accept stores rentriskatlas_consent=granted", page.evaluate("localStorage.getItem('rentriskatlas_consent')") == "granted")
+        dl2 = page.evaluate(DATALAYER_JS)
+        check("consent: Accept sends Consent Mode update analytics_storage=granted", dl2["update"] == {"analytics_storage": "granted"}, dl2["update"])
+        check("consent: banner closes after choice", page.locator("#cookie-banner.is-open").count() == 0)
+        check("consent: footer Cookie settings button added", page.locator(".site-footer [data-cookie-settings]").count() == 1)
+        page.click(".site-footer [data-cookie-settings]")
+        page.wait_for_timeout(300)
+        check("consent: Cookie settings reopens banner", page.locator("#cookie-banner.is-open").count() == 1)
+        page.click('#cookie-banner [data-consent-choice="denied"]')
+        page.wait_for_timeout(350)
+        dl3 = page.evaluate(DATALAYER_JS)
+        check("consent: Decline sends Consent Mode update analytics_storage=denied", dl3["update"] == {"analytics_storage": "denied"} and page.evaluate("localStorage.getItem('rentriskatlas_consent')") == "denied", dl3["update"])
+
         # search
         page.fill("#ex-q", "Los Angeles")
-        page.wait_for_function("document.querySelector('#ex-status').textContent.includes('of 3,144') && !document.querySelector('#ex-status').textContent.includes('3,144 of 3,144')", timeout=5000)
+        wait_for_js(page, "document.querySelector('#ex-status').textContent.includes('of 3,144') && !document.querySelector('#ex-status').textContent.includes('3,144 of 3,144')", 5000)
         page.wait_for_timeout(200)
         rows = page.locator("#ex-tbody tr")
         check("search: Los Angeles returns results", rows.count() >= 1, rows.count())
@@ -97,26 +163,26 @@ def main():
 
         # reset
         page.click("#ex-reset")
-        page.wait_for_function("document.getElementById('ex-status').textContent.includes('3,144 of 3,144')", timeout=5000)
+        wait_for_js(page, "document.getElementById('ex-status').textContent.includes('3,144 of 3,144')", 5000)
         check("reset: restores all counties", page.input_value("#ex-q") == "")
 
         # state filter
         page.select_option("#ex-state", "CA")
-        page.wait_for_function("document.getElementById('ex-status').textContent.includes('58 of 3,144')", timeout=5000)
+        wait_for_js(page, "document.getElementById('ex-status').textContent.includes('58 of 3,144')", 5000)
         check("filter: state CA → 58 counties", "58 of 3,144" in page.inner_text("#ex-status"), page.inner_text("#ex-status"))
         # rating filter within CA
         page.select_option("#ex-rating", "Very High")
-        page.wait_for_function("document.getElementById('ex-status').textContent.includes('9 of 3,144')", timeout=5000)
+        wait_for_js(page, "document.getElementById('ex-status').textContent.includes('9 of 3,144')", 5000)
         check("filter: CA + Very High → 9 counties", "9 of 3,144" in page.inner_text("#ex-status"), page.inner_text("#ex-status"))
         active = page.inner_text("#ex-active")
         check("filter pills shown", "State: California" in active and "Risk: Very High" in active, active)
 
         # rent range filter
         page.click("#ex-reset")
-        page.wait_for_function("document.getElementById('ex-status').textContent.includes('3,144 of 3,144')", timeout=5000)
+        wait_for_js(page, "document.getElementById('ex-status').textContent.includes('3,144 of 3,144')", 5000)
         page.fill("#ex-min", "4000")
         page.dispatch_event("#ex-min", "change")
-        page.wait_for_function("!document.getElementById('ex-status').textContent.includes('3,144 of 3,144')", timeout=5000)
+        wait_for_js(page, "!document.getElementById('ex-status').textContent.includes('3,144 of 3,144')", 5000)
         page.fill("#ex-max", "5000")
         page.dispatch_event("#ex-max", "change")
         page.wait_for_timeout(250)
@@ -124,7 +190,7 @@ def main():
         rents = [int(x) for x in rents if x]
         check("filter: rent range 4000–5000 (non-empty, all within range)", len(rents) > 0 and all(4000 <= r <= 5000 for r in rents), rents[:10])
         page.click("#ex-reset")
-        page.wait_for_function("document.getElementById('ex-status').textContent.includes('3,144 of 3,144')", timeout=5000)
+        wait_for_js(page, "document.getElementById('ex-status').textContent.includes('3,144 of 3,144')", 5000)
 
         # sorting by risk score
         page.click('#ex-thead button[data-sort="risk"]')
@@ -136,7 +202,7 @@ def main():
 
         # compare tray
         page.click("#ex-reset")
-        page.wait_for_function("document.getElementById('ex-status').textContent.includes('3,144 of 3,144')", timeout=5000)
+        wait_for_js(page, "document.getElementById('ex-status').textContent.includes('3,144 of 3,144')", 5000)
         page.locator("#ex-tbody input[type=checkbox]").nth(0).check()
         page.locator("#ex-tbody input[type=checkbox]").nth(1).check()
         page.wait_for_timeout(200)
@@ -169,10 +235,13 @@ def main():
         errs2 = []
         page2.on("console", lambda m: errs2.append(m.text) if m.type == "error" else None)
         page2.goto(base + "/?st=TX&q=Harris", wait_until="domcontentloaded")
-        page2.wait_for_function("document.querySelectorAll('#ex-tbody tr').length >= 1 && document.getElementById('ex-status').textContent.includes('of 3,144')", timeout=15000)
+        wait_for_js(page2, "document.querySelectorAll('#ex-tbody tr').length >= 1 && document.getElementById('ex-status').textContent.includes('of 3,144')", 15000)
         t2 = page2.inner_text("#ex-tbody")
         check("deep link: ?st=TX&q=Harris filters on load", "Harris County" in t2 and "3,144 of 3,144" not in page2.inner_text("#ex-status"), page2.inner_text("#ex-status"))
         check("deep link: no console errors", len(errs2) == 0, errs2[:3])
+        dl_p2 = page2.evaluate(DATALAYER_JS)
+        check("GA4: page_location strips ?q= search text on deep link",
+              bool(dl_p2["configs"]) and dl_p2["configs"][-1][1].get("page_location") == base + "/", dl_p2["configs"][-1] if dl_p2["configs"] else None)
         page2.close()
 
         # desktop screenshot of home
@@ -207,8 +276,11 @@ def main():
         check("county: shows NRI score 100.0 and Very High", "100.0" in body and "Very High" in body)
         check("county: shows all 18 hazards", all(h in body for h in ["Avalanche", "Coastal Flooding", "Cold Wave", "Drought", "Earthquake", "Hail", "Heat Wave", "Hurricane", "Ice Storm", "Inland Flooding", "Landslide", "Lightning", "Strong Wind", "Tornado", "Tsunami", "Volcanic Activity", "Wildfire", "Winter Weather"]))
         check("county: LeaseOrbit + StormOrbit links", page.locator('a[href="https://leaseorbit.runlocaltools.com/"]').count() >= 1 and page.locator('a[href="https://stormorbit.runlocaltools.com/"]').count() >= 1)
-        check("county: canonical present", page.locator('link[rel="canonical"]').get_attribute("href") == "https://runlocaltools.com/RentRiskAtlas/counties/ca-los-angeles-county.html")
+        check("county: canonical present", page.locator('link[rel="canonical"]').get_attribute("href") == site_url + "counties/ca-los-angeles-county.html", page.locator('link[rel="canonical"]').get_attribute("href"))
         check("county: JSON-LD BreadcrumbList present", page.locator('script[type="application/ld+json"]').count() >= 1)
+        check("county: CSP meta allows GA4 only", page.locator('meta[http-equiv="Content-Security-Policy"]').count() == 1 and "script-src 'self' https://www.googletagmanager.com" in page.locator('meta[http-equiv="Content-Security-Policy"]').get_attribute("content"))
+        check("county: ga-init.js + consent.js loaded", page.locator('script[src$="assets/ga-init.js"]').count() == 1 and page.locator('script[src$="assets/consent.js"]').count() == 1)
+        check("county: footer Cookie settings link present", page.locator(".site-footer [data-cookie-settings]").count() == 1)
         check("county: no console/page errors", len(console_errors) == 0 and len(page_errors) == 0, console_errors[:3] + page_errors[:3])
         page.screenshot(path=os.path.join(SHOTS, "local-county-desktop.png"), full_page=False)
 
@@ -222,11 +294,12 @@ def main():
 
         # ---------- mobile ----------
         mob = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True)
+        mob.route("https://www.googletagmanager.com/**", _ga_stub)
         mp = mob.new_page()
         m_err = []
         mp.on("console", lambda m: m_err.append(m.text) if m.type == "error" else None)
         mp.goto(base + "/", wait_until="domcontentloaded")
-        mp.wait_for_function("document.querySelectorAll('#ex-tbody tr').length >= 50", timeout=15000)
+        wait_for_js(mp, "document.querySelectorAll('#ex-tbody tr').length >= 50", 15000)
         overflow = mp.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check("mobile home: no page-level horizontal overflow", overflow <= 2, overflow)
         mp.screenshot(path=os.path.join(SHOTS, "local-home-mobile.png"), full_page=False)

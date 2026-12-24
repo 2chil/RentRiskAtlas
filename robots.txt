@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://runlocaltools.com/RentRiskAtlas/sitemap.xml
+Sitemap: https://rentriskatlas.runlocaltools.com/sitemap.xml

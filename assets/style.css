@@ -310,6 +310,30 @@ tr[id^="c"], section[id] { scroll-margin-top: 86px; }
 .ad-slot { margin: 22px 0; }
 .ad-slot:not(:empty) { min-height: 90px; }
 
+/* ---------- Cookie consent banner (GA4 Consent Mode v2) ---------- */
+.cookie-banner {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 110;
+  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 97%, transparent);
+  backdrop-filter: saturate(140%) blur(12px); -webkit-backdrop-filter: saturate(140%) blur(12px);
+  border-top: 1px solid var(--line); box-shadow: 0 -14px 34px -22px rgba(16, 24, 40, .45);
+  padding: 12px 0; transform: translateY(100%); transition: transform 0.22s ease;
+}
+.cookie-banner.is-open { transform: none; }
+.cookie-banner__inner {
+  width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap;
+}
+.cookie-banner__text { margin: 0; flex: 1 1 320px; font-size: .86rem; line-height: 1.5; color: var(--muted); }
+.cookie-banner__text a { color: var(--link); }
+.cookie-banner__actions { display: flex; gap: 8px; flex-wrap: wrap; flex: 0 0 auto; }
+.cookie-banner__actions button { min-width: 96px; }
+.link-btn {
+  appearance: none; background: none; border: 0; padding: 0; margin-left: 8px; font: inherit; color: var(--muted);
+  cursor: pointer; text-align: left;
+}
+.link-btn:hover { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+
 /* ---------- footer ---------- */
 .site-footer { margin-top: 46px; border-top: 1px solid var(--line); background: var(--surface); padding: 30px 0 36px; font-size: .88rem; color: var(--muted); }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px; }
@@ -349,6 +373,8 @@ tr[id^="c"], section[id] { scroll-margin-top: 86px; }
   .footer-grid { grid-template-columns: 1fr; gap: 16px; }
   .state-grid { grid-template-columns: 1fr 1fr; }
   .stat .v { font-size: 1.2rem; }
+  .cookie-banner { padding: 10px 0; }
+  .cookie-banner__inner { padding: 0 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -357,7 +383,7 @@ tr[id^="c"], section[id] { scroll-margin-top: 86px; }
 }
 
 @media print {
-  .site-header, .site-footer, .explorer, .ad-slot, .pager, .controls { display: none !important; }
+  .site-header, .site-footer, .explorer, .ad-slot, .pager, .controls, .cookie-banner { display: none !important; }
   body { background: #fff; color: #000; }
   .card, .prose, .table-wrap { box-shadow: none; }
   a { color: #000; text-decoration: underline; }

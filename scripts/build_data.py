@@ -24,7 +24,7 @@ BUILD = os.path.join(ROOT, "build")
 os.makedirs(BUILD, exist_ok=True)
 
 BUILD_DATE = os.environ.get("RRATLAS_BUILD_DATE", "2026-12-25")
-SITE_URL = os.environ.get("RRATLAS_SITE_URL", "https://runlocaltools.com/RentRiskAtlas/")
+SITE_URL = os.environ.get("RRATLAS_SITE_URL", "https://rentriskatlas.runlocaltools.com/")
 
 HUD_27 = os.path.join(DATA, "raw", "FY27_FMRs.xlsx")
 HUD_26 = os.path.join(DATA, "raw", "FY26_FMRs_revised.xlsx")

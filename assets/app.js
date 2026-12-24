@@ -1,6 +1,7 @@
 /* RentRiskAtlas — county explorer (home page).
-   Loads sharded static JSON (no backend, no tracking) and renders a searchable,
-   filterable, sortable, paginated table with a side-by-side comparison tray. */
+   Loads sharded static JSON (no backend; analytics only with consent, see ga-init.js)
+   and renders a searchable, filterable, sortable, paginated table with a
+   side-by-side comparison tray. */
 (function () {
   'use strict';
 

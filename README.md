@@ -1,6 +1,6 @@
 # RentRiskAtlas — US County Rent & Natural Hazard Risk Database
 
-**Live site:** https://runlocaltools.com/RentRiskAtlas/ (GitHub Pages project site; the legacy `https://2chil.github.io/RentRiskAtlas/` URL 301-redirects here because the account's GitHub Pages custom domain is `runlocaltools.com`)
+**Live site:** https://rentriskatlas.runlocaltools.com/ (GitHub Pages custom domain — `CNAME` = `rentriskatlas.runlocaltools.com`; Cloudflare DNS `rentriskatlas` CNAME → `2chil.github.io`, DNS only; Enforce HTTPS on. The legacy `https://runlocaltools.com/RentRiskAtlas/` and `https://2chil.github.io/RentRiskAtlas/` URLs 301-redirect here)
 
 A static, searchable database that puts two official U.S. federal datasets side by side for every
 county-level jurisdiction in the **50 states and DC (3,144 counties and equivalents)**:
@@ -30,8 +30,9 @@ aggregates of the county values and are labelled as calculations on the site.
 /counties/{state}-{county}.html   FMR table, state/US comparison, NRI components, 18 hazards,
                            checklist tied to the county's top hazards, LeaseOrbit/StormOrbit links
 /about.html  /methodology.html  /privacy.html  /terms.html  404.html
-/robots.txt  /sitemap.xml  /.nojekyll
-/assets/                   style.css (light+dark), app.js (county explorer), favicon.svg, og-image.png
+/robots.txt  /sitemap.xml  /.nojekyll  /CNAME
+/assets/                   style.css (light+dark), app.js (county explorer), ga-init.js (GA4 Consent Mode v2),
+                           consent.js (cookie banner), favicon.svg, og-image.png
 /data/                     manifest.json + 6 search-index shards (counties-0..5.json)
                            counties-full.json (complete downloadable dataset)
 ```
@@ -40,12 +41,23 @@ aggregates of the county values and are labelled as calculations on the site.
   description, canonical URL, Open Graph/Twitter tags and JSON-LD (`WebSite` + `Dataset` on the
   home page, `BreadcrumbList` everywhere else). All internal links are relative — no `index.html`
   hrefs, no root-absolute paths (except the 404 page, which maps to the repo path).
-- **Ads:** `.ad-slot` containers are reserved and empty; no AdSense/analytics script is included.
-  When AdSense is approved, add the script tag to the page `<head>` (in `scripts/build_site.py`
-  `head_html`) and load ad units into the `.ad-slot` divs.
-- **Custom domain later:** set `RRATLAS_SITE_URL=https://your.domain/` when building (canonical,
-  OG, sitemap, JSON-LD and the 404 link all follow), add the Cloudflare CNAME → `2chil.github.io`,
-  set the custom domain in GitHub Pages settings, then rebuild and push. The root
+- **Analytics & consent (GA4 Consent Mode v2):** every page loads `assets/ga-init.js` (Google
+  Analytics 4 measurement ID `G-MY6WX80BKC`, Consent Mode v2 default `denied` for ad_storage,
+  ad_user_data, ad_personalization and analytics_storage) and `assets/consent.js` (bottom consent
+  banner with Accept / Decline, the choice kept in `localStorage` key `rentriskatlas_consent`, and
+  a footer "Cookie settings" button that reopens the banner). `page_location` is sent as origin +
+  path only, so the explorer's `?q=` / filter query string never reaches Google; enhanced
+  measurement is turned off in the GA4 stream. Each page declares a Content-Security-Policy that
+  allows only `'self'` and `https://www.googletagmanager.com` scripts plus Google Analytics
+  connect hosts. Privacy details: `/privacy.html#cookies`.
+- **Ads:** `.ad-slot` containers are reserved and empty; no AdSense script is included (not
+  approved yet). When AdSense is approved, add the script tag to the page `<head>` (in
+  `scripts/build_site.py` `head_html`) and load ad units into the `.ad-slot` divs, and update the
+  privacy policy first.
+- **Custom domain:** live at `rentriskatlas.runlocaltools.com` (Cloudflare CNAME → `2chil.github.io`,
+  DNS only; GitHub Pages custom domain + Enforce HTTPS). `RRATLAS_SITE_URL` defaults to
+  `https://rentriskatlas.runlocaltools.com/`; `scripts/build_site.py` writes the `CNAME` file from
+  that host, so canonical/OG/sitemap/JSON-LD and the 404 link all follow the domain. The root
   `runlocaltools.com` hub and sibling sites are not touched by this repository.
 
 ## Rebuild from source (one command)
@@ -62,12 +74,12 @@ What it runs:
 | 1 | `scripts/fetch_data.py` | Downloads HUD `FY27_FMRs.xlsx`, `FY26_FMRs_revised.xlsx`, FY2027 reevaluation list and methodology PDF, and FEMA `NRI_Table_Counties.zip` into `data/raw/` (git-ignored). fema.gov's CDN blocks plain clients, so the NRI zip is fetched through headless Chromium (Playwright). |
 | 2 | `scripts/build_data.py` | Aggregates HUD's county and New England town rows to 3,144 county-equivalents, joins to FEMA NRI by FIPS, computes state/national aggregates and ranks, selects the 150 featured counties, writes `build/dataset.json`. |
 | 3 | `scripts/build_og.py` | Renders `assets/og-image.png` (1200×630) with Pillow. |
-| 4 | `scripts/build_site.py` | Generates all 209 HTML pages, search-index shards, `sitemap.xml`, `robots.txt`, copies assets. |
-| 5 | `scripts/verify_output.py` | Re-reads the raw files independently and checks every county value, core fields, titles/descriptions, canonical uniqueness, JSON-LD, links and anchors, sitemap, shards, etc. (54 checks). |
-| 6 | `scripts/smoke_test.py` | Playwright desktop + mobile test of the explorer and representative pages (58 checks). Run with the env vars noted at the top of the file. |
+| 4 | `scripts/build_site.py` | Generates all 209 HTML pages, search-index shards, `sitemap.xml`, `robots.txt`, `CNAME`, copies assets. |
+| 5 | `scripts/verify_output.py` | Re-reads the raw files independently and checks every county value, core fields, titles/descriptions, canonical uniqueness, JSON-LD, links and anchors, sitemap, shards, etc. (59 checks). |
+| 6 | `scripts/smoke_test.py` | Playwright desktop + mobile test of the explorer and representative pages (72 checks). Run with the env vars noted at the top of the file. |
 
 Environment overrides: `RRATLAS_BUILD_DATE` (default `2026-12-25`), `RRATLAS_SITE_URL`
-(default `https://runlocaltools.com/RentRiskAtlas/`).
+(default `https://rentriskatlas.runlocaltools.com/`).
 
 Dependencies: Python 3.12, `openpyxl`, `Pillow`, `playwright` (only for the FEMA download fallback
 and the smoke test). See `requirements.txt`.
@@ -92,20 +104,22 @@ and the smoke test). See `requirements.txt`.
 ## Repository layout
 
 ```
-scripts/                  build pipeline (see table above) + static/ (style.css, app.js, favicon.svg)
+scripts/                  build pipeline (see table above) + static/ (style.css, app.js, favicon.svg, ga-init.js, consent.js)
 data/                     published JSON (search shards, manifest, counties-full.json); data/raw/ is git-ignored
-assets/                   built CSS/JS/favicon/OG image
+assets/                   built CSS/JS/favicon/OG image (incl. ga-init.js, consent.js)
 states/  counties/        generated HTML
 index.html  about.html  methodology.html  privacy.html  terms.html  404.html
+CNAME  .nojekyll  robots.txt  sitemap.xml
 ```
 
 ## Verification summary (2026-12-25 build)
 
-- `scripts/verify_output.py`: **54 / 54 checks passed** — 3,144/3,144 FMR (FY2027 & FY2026) and NRI
+- `scripts/verify_output.py`: **59 / 59 checks passed** — 3,144/3,144 FMR (FY2027 & FY2026) and NRI
   values match the raw files; 0 missing core values; all internal links and anchors resolve;
   209 HTML pages; all titles 55–65 chars and descriptions 140–160 chars; 208 sitemap URLs.
-- `scripts/smoke_test.py`: **58 / 58 checks passed** (desktop 1280×900 + mobile 390×844), zero
-  console errors, zero page-level horizontal overflow on mobile.
+- `scripts/smoke_test.py`: **72 / 72 checks passed** (desktop 1280×900 + mobile 390×844), including GA4
+  Consent Mode v2 (default denied, Accept/Decline/update, path-only `page_location` on `?q=` deep
+  link), CSP meta, cookie banner, zero console errors and zero page-level horizontal overflow on mobile.
 - `scripts/verify_live.py` (deployed site): **62 / 62 checks passed** — 19 representative pages
   byte-match the local build at https://runlocaltools.com/RentRiskAtlas/, assets/data/sitemap
   served, legacy `2chil.github.io/RentRiskAtlas/` 301-redirects to the live URL, HTTP → HTTPS,
@@ -117,7 +131,7 @@ index.html  about.html  methodology.html  privacy.html  terms.html  404.html
 ## Citation
 
 RentRiskAtlas (2026). *US County Rent & Natural Hazard Risk Database* [FY2027 HUD Fair Market
-Rents; FEMA National Risk Index v1.20, December 2025]. https://runlocaltools.com/RentRiskAtlas/
+Rents; FEMA National Risk Index v1.20, December 2025]. https://rentriskatlas.runlocaltools.com/
 
 - U.S. Department of Housing and Urban Development, *FY 2027 Fair Market Rents, County Level Data*
   (`FY27_FMRs.xlsx`), effective October 1, 2026, https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx
