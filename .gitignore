@@ -1,0 +1,6 @@
+# build intermediates and raw source downloads (re-created by scripts/fetch_data.py + build_data.py)
+build/
+data/raw/
+__pycache__/
+*.pyc
+.DS_Store

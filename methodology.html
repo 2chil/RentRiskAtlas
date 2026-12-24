@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methodology: HUD Fair Market Rents &amp; FEMA NRI | RentRiskAtlas</title>
+<meta name="description" content="How RentRiskAtlas builds county rent and hazard data: HUD FY2027 Fair Market Rents, FEMA National Risk Index v1.20, FIPS matching, aggregation and limits.">
+<link rel="canonical" href="https://2chil.github.io/RentRiskAtlas/methodology.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b3b5c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RentRiskAtlas">
+<meta property="og:title" content="Methodology: HUD Fair Market Rents &amp; FEMA NRI | RentRiskAtlas">
+<meta property="og:description" content="How RentRiskAtlas builds county rent and hazard data: HUD FY2027 Fair Market Rents, FEMA National Risk Index v1.20, FIPS matching, aggregation and limits.">
+<meta property="og:url" content="https://2chil.github.io/RentRiskAtlas/methodology.html">
+<meta property="og:image" content="https://2chil.github.io/RentRiskAtlas/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://2chil.github.io/RentRiskAtlas/"}, {"@type": "ListItem", "position": 2, "name": "Methodology", "item": "https://2chil.github.io/RentRiskAtlas/methodology.html"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="RentRiskAtlas home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" width="34" height="34"><rect width="64" height="64" rx="14" fill="#0b3b5c"/><path d="M11 32 32 13l21 19" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="35" width="7" height="16" rx="1.5" fill="#7dd3fc"/><rect x="28.5" y="28" width="7" height="23" rx="1.5" fill="#ffffff"/><rect x="39" y="38" width="7" height="13" rx="1.5" fill="#fbbf24"/></svg>
+      <span><span class="brand-name">RentRiskAtlas</span><span class="brand-sub">US county rent &amp; hazard data</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="./">Database</a>
+      <a href="states/">States</a>
+      <a href="counties/">County profiles</a>
+      <a href="methodology.html" aria-current="page">Methodology</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><div class="container"><ol><li><a href="./">Home</a></li><li><span aria-current="page">Methodology</span></li></ol></div></nav>
+<div class="page-head"><div class="container"><h1>Methodology &amp; Data Sources</h1><p class="lead">Exactly which federal files this site uses, how every value is read, matched and aggregated, what is calculated here rather than published by the agencies, and the limits you should keep in mind.</p></div></div>
+<div class="container narrow"><div class="prose" style="margin-top:18px">
+<h2 id="summary">1. Sources at a glance</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Dataset</th><th scope="col">File</th><th scope="col">Vintage</th><th scope="col">Retrieved</th><th scope="col">Rows / coverage</th></tr></thead><tbody><tr><td>HUD Fair Market Rents — county level</td><td><a href="https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx" rel="noopener">FY27_FMRs.xlsx</a> (<a href="https://www.huduser.gov/portal/datasets/fmr.html" rel="noopener">dataset page</a>)</td><td>FY2027, effective October 1, 2026 (notice 91 FR 56156, Sept. 1, 2026)</td><td>December 25, 2026</td><td>4,764 rows (all states &amp; territories, including one row per New England town) → 3,144 county-equivalents in the 50 states + DC</td></tr><tr><td>HUD Fair Market Rents — prior year comparison</td><td><a href="https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY26_FMRs_revised.xlsx" rel="noopener">FY26_FMRs_revised.xlsx</a></td><td>FY2026, revised May 21, 2026</td><td>December 25, 2026</td><td>4,764 rows → 3,144 county-equivalents</td></tr><tr><td>FEMA National Risk Index — counties</td><td><a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip" rel="noopener">NRI_Table_Counties.csv</a> in NRI_Table_Counties.zip (<a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120" rel="noopener">OpenFEMA NRI page</a>)</td><td>v1.20, December 2025</td><td>December 25, 2026</td><td>3,232 county rows (56 states/territories) → 3,144 in the 50 states + DC</td></tr></tbody></table></div>
+<p class="small muted">HUD builds its FMRs for HUD FMR areas (metropolitan areas, HUD metro subdivisions and non-metropolitan counties) rather than for counties as such; the county workbook lists one row per county outside New England and one row per town inside it. FEMA's NRI uses county-equivalents, including Connecticut's nine planning regions and Virginia's independent cities.</p>
+<h2 id="hud">2. HUD Fair Market Rents (FY2027)</h2>
+<h3>What an FMR is</h3>
+<p>Fair Market Rents are HUD's estimates of the <strong>40th-percentile gross rent</strong> (rent plus tenant-paid utilities) for standard-quality units recently rented in an area (24 CFR 888.113). They are used to set Housing Choice Voucher payment standards, initial renewal rents for some project-based Section 8 contracts, HOME and Continuum of Care rent ceilings, and public housing flat rents. An FMR is not a median rent, not an asking rent, and not what any particular tenant pays. It is also not comparable with the Census Bureau's median gross rent.</p>
+<h3>How county values are formed</h3>
+<ul>
+  <li><strong>Rows in the file:</strong> FY27_FMRs.xlsx contains 4,764 data rows. Territory rows (Puerto Rico, U.S. Virgin Islands, American Samoa, Guam, Northern Mariana Islands — 84 rows) are excluded because this site covers the 50 states and DC.</li>
+  <li><strong>One non-county artifact row:</strong> the file contains a row named “Sullivan part” with FIPS 2905699999 (“Sullivan city part of Crawford County”, St. Louis MO-IL HUD Metro FMR Area, 927 residents). It is not a county row — Sullivan County, Missouri is FIPS 29211 and has its own “Sullivan County” row — so it is excluded. After these exclusions 4,679 rows remain and aggregate to <strong>3,144 county-equivalents</strong> (identical to the count of FEMA county records for the 50 states + DC).</li>
+  <li><strong>County FIPS:</strong> the first five digits of HUD's <code>fips</code> column (state + county code). Outside New England each county is one row. In Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island and Vermont the file is town-level; all towns in a county are grouped by that five-digit code.</li>
+  <li><strong>Counties spanning several HUD FMR areas (15 counties, all in New England):</strong> the <em>headline</em> FMR is taken from the HUD FMR area covering the largest share of the county's population — computed by summing HUD's own <code>pop2024</code> column for the towns in each area. No average or estimate is calculated. Every sub-area and its exact FMR is listed on the county page. This affects: Northeastern Connecticut Planning Region, CT, Cumberland County, ME, Penobscot County, ME, York County, ME, Berkshire County, MA, Bristol County, MA, Essex County, MA, Middlesex County, MA, Norfolk County, MA, Plymouth County, MA, Worcester County, MA, Hillsborough County, NH, Rockingham County, NH, Newport County, RI, Washington County, RI.</li>
+  <li><strong>Small Area FMRs (SAFMRs):</strong> HUD also publishes ZIP-code-level SAFMRs for certain metropolitan areas. They are a separate file and are not used here. In SAFMR areas a voucher payment standard is set by ZIP code, not by these county-level FMRs.</li>
+</ul>
+<div class="table-wrap"><table class="data"><caption>Counties whose towns span more than one HUD FMR area — headline area used on this site</caption><thead><tr><th scope="col">County</th><th scope="col" class="num">HUD areas</th><th scope="col">HUD FMR areas</th></tr></thead><tbody><tr><td>Northeastern Connecticut Planning Region, CT</td><td class="num">2</td><td>Northeastern Connecticut Planning Region, CT; Voluntown town, CT Exception Area</td></tr><tr><td>Cumberland County, ME</td><td class="num">2</td><td>Portland, ME HUD Metro FMR Area; Cumberland County, ME (part) HUD Metro FMR Area</td></tr><tr><td>Penobscot County, ME</td><td class="num">2</td><td>Bangor, ME HUD Metro FMR Area; Penobscot County, ME (part) HUD Metro FMR Area</td></tr><tr><td>York County, ME</td><td class="num">3</td><td>York County, ME (part) HUD Metro FMR Area; York-Kittery-South Berwick, ME HUD Metro FMR Area; Portland, ME HUD Metro FMR Area</td></tr><tr><td>Berkshire County, MA</td><td class="num">2</td><td>Pittsfield, MA HUD Metro FMR Area; Berkshire County, MA (part) HUD Metro FMR Area</td></tr><tr><td>Bristol County, MA</td><td class="num">4</td><td>Providence-Fall River, RI-MA HUD Metro FMR Area; New Bedford, MA HUD Metro FMR Area; Taunton-Mansfield-Norton, MA HUD Metro FMR Area; Easton-Raynham, MA HUD Metro FMR Area</td></tr><tr><td>Essex County, MA</td><td class="num">2</td><td>Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area; Lawrence, MA-NH HUD Metro FMR Area</td></tr><tr><td>Middlesex County, MA</td><td class="num">2</td><td>Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area; Lowell, MA HUD Metro FMR Area</td></tr><tr><td>Norfolk County, MA</td><td class="num">2</td><td>Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area; Brockton, MA HUD Metro FMR Area</td></tr><tr><td>Plymouth County, MA</td><td class="num">2</td><td>Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area; Brockton, MA HUD Metro FMR Area</td></tr><tr><td>Worcester County, MA</td><td class="num">4</td><td>Worcester, MA HUD Metro FMR Area; Fitchburg-Leominster, MA HUD Metro FMR Area; Eastern Worcester County, MA HUD Metro FMR Area; Western Worcester County, MA HUD Metro FMR Area</td></tr><tr><td>Hillsborough County, NH</td><td class="num">3</td><td>Nashua, NH HUD Metro FMR Area; Manchester, NH HUD Metro FMR Area; Hillsborough County, NH (part) HUD Metro FMR Area</td></tr><tr><td>Rockingham County, NH</td><td class="num">4</td><td>Lawrence, MA-NH HUD Metro FMR Area; Portsmouth-Rochester, NH HUD Metro FMR Area; Western Rockingham County, NH HUD Metro FMR Area; Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area</td></tr><tr><td>Newport County, RI</td><td class="num">2</td><td>Newport-Middleton-Portsmouth, RI HUD Metro FMR Area; Providence-Fall River, RI-MA HUD Metro FMR Area</td></tr><tr><td>Washington County, RI</td><td class="num">2</td><td>Providence-Fall River, RI-MA HUD Metro FMR Area; Westerly-Hopkinton-New Shoreham, RI HUD Metro FMR Area</td></tr></tbody></table></div>
+<h3>FY2026 comparison</h3>
+<p>The “FY26” column uses HUD's revised FY2026 file (FY26_FMRs_revised.xlsx, revised May 21, 2026). The change shown is the FY2027 FMR for the same county and HUD area minus the FY2026 value, divided by the FY2026 value. HUD's FY2026 revised workbook has a malformed document timestamp; the build script repairs the copy in memory before reading it and never alters the original file.</p>
+<h3>Reevaluation requests and “in effect” FMRs</h3>
+<p>HUD's <a href="https://www.huduser.gov/portal/datasets/fmr/fmr2027/Reevaluation-Requests-FY27-FMRs.pdf" rel="noopener">Reevaluation Requests for FY 2027 Fair Market Rents</a> (as of October 1, 2026) lists 12 FMR areas, plus two ZIP codes in Grafton County, NH, where <strong>FY2026 FMRs remain in effect</strong> while a reevaluation request is pending (survey data due January 8, 2027): Davenport-Moline-Rock Island IA-IL MSA; Erie PA MSA; Madison WI HUD Metro FMR Area; Merrimack County NH; Milwaukee-Waukesha WI MSA; Oxnard-Thousand Oaks-Ventura CA HUD Metro FMR Area; Pinehurst-Southern Pines NC MSA; Portsmouth-Rochester NH HUD Metro FMR Area; San Luis Obispo-Paso Robles-Arroyo Grande CA MSA; San Jose-Sunnyvale-Santa Clara CA HUD Metro FMR Area; Santa Ana-Anaheim-Irvine CA HUD Metro FMR Area; Santa Maria-Santa Barbara CA MSA. 19 counties whose HUD area(s) match these areas are flagged on their state and county pages: Dane County, WI, Erie County, PA, Henry County, IL, Mercer County, IL, Merrimack County, NH, Milwaukee County, WI, Moore County, NC, Orange County, CA, Ozaukee County, WI, Rock Island County, IL, Rockingham County, NH, San Luis Obispo County, CA, Santa Barbara County, CA, Santa Clara County, CA, Scott County, IA, Strafford County, NH, Ventura County, CA, Washington County, WI, Waukesha County, WI. The FY2027 amounts displayed come from HUD's FY2027 county file; the FY2026 column shows the prior schedule. The two ZIP-code exceptions in Grafton County, NH are not separately displayed because the site is county-level.</p>
+<h2 id="nri">3. FEMA National Risk Index (December 2025, v1.20)</h2>
+<p>The <a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120" rel="noopener">National Risk Index</a> is FEMA's baseline measure of natural hazard risk for U.S. counties and census tracts. This site uses the county table (NRI_Table_Counties.csv, 3,232 rows for 56 states and territories; 3,144 rows for the 50 states and DC).</p>
+<ul>
+  <li><strong>Hazards (18):</strong> avalanche, coastal flooding, cold wave, drought, earthquake, hail, heat wave, hurricane, ice storm, inland flooding, landslide, lightning, strong wind, tornado, tsunami, volcanic activity, wildfire and winter weather.</li>
+  <li><strong>Overall Risk Index:</strong> a composite of Expected Annual Loss (EAL), Social Vulnerability (SoVI) and Community Resilience (RESL). Each component has its own score (0–100), rating and national percentile in the file, which are shown directly.</li>
+  <li><strong>Ratings:</strong> FEMA's five categories — Very Low, Relatively Low, Relatively Moderate, Relatively High, Very High — plus <em>Not Applicable</em> and <em>Insufficient Data</em>. This site treats the latter two as “not rated” and never converts them to zero.</li>
+  <li><strong>Hazard fields used:</strong> <code>{CODE}_RISKS</code> (risk score), <code>{CODE}_RISKR</code> (risk rating), <code>{CODE}_EALT</code> (expected annual loss, $/year) and <code>{CODE}_AFREQ</code> (annualized frequency).</li>
+  <li><strong>No modification:</strong> NRI scores, ratings, percentiles and dollar values are copied from the file; the only transformation is formatting (e.g. rounding to one decimal for display, compact dollars such as $7.60B).</li>
+</ul>
+<div class="callout"><strong>Required FEMA notice:</strong> “This product uses the Federal Emergency Management Agency's National Risk Index dataset API or downloadable datasets but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).”</div>
+<p class="small muted">Citation: Federal Emergency Management Agency, <em>National Risk Index</em>, v1.20 (December 2025), county dataset NRI_Table_Counties.csv, <a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip" rel="noopener">https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip</a>, retrieved December 25, 2026.</p>
+<h2 id="match">4. Matching and validation</h2>
+<ul>
+  <li><strong>Exact FIPS match:</strong> HUD and FEMA records are joined on the 5-digit county FIPS code. All 3,144 FEMA county records matched exactly one HUD county-equivalent; there were zero unmatched records on either side.</li>
+  <li><strong>No missing core values:</strong> Fair Market Rents for 0–4 bedrooms, HUD population, and the NRI overall risk score, rating, percentile, EAL and its components, social vulnerability and resilience are present for every county (0 blank values across 3,144 counties).</li>
+  <li><strong>Spot checks against the raw files:</strong> the build verification script re-opens the source workbook and CSV and compares three counties field by field with the generated dataset and HTML. Example results:</li>
+</ul>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">County</th><th scope="col">FIPS</th><th scope="col" class="num">FY2027 2BR FMR</th><th scope="col" class="num">FY2026 2BR FMR</th><th scope="col" class="num">NRI risk score</th><th scope="col">Rating</th><th scope="col" class="num">EAL / yr</th></tr></thead><tbody><tr><td>Los Angeles County, CA</td><td class="mono">06037</td><td class="num">$2,964</td><td class="num">$2,903</td><td class="num">100.0</td><td>Very High</td><td class="num">$7,601,846,373</td></tr><tr><td>Cook County, IL</td><td class="mono">17031</td><td class="num">$2,011</td><td class="num">$1,781</td><td class="num">100.0</td><td>Very High</td><td class="num">$2,424,304,449</td></tr><tr><td>Harris County, TX</td><td class="mono">48201</td><td class="num">$1,497</td><td class="num">$1,573</td><td class="num">99.9</td><td>Very High</td><td class="num">$2,217,702,383</td></tr></tbody></table></div>
+<h2 id="calculated">5. What RentRiskAtlas calculates (and what comes straight from the source)</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Value</th><th scope="col">Origin</th></tr></thead><tbody><tr><td>FMR 0–4BR; FY2026 FMR; NRI scores, ratings, percentiles, EAL, SoVI, RESL, 18 hazard scores</td><td>Copied from HUD / FEMA files (no adjustment)</td></tr><tr><td>Percentage change FY2026 → FY2027</td><td>Calculated: (FY2027 − FY2026) ÷ FY2026 × 100</td></tr><tr><td>State median, state average, US county median and US average FMR</td><td>Calculated as simple (unweighted) statistics across county headline FMRs. They are <strong>not</strong> population-weighted and are not official HUD state figures.</td></tr><tr><td>“vs state median”, “vs US median”</td><td>Calculated percentage difference between the county FMR and the corresponding median above.</td></tr><tr><td>2BR rent percentile</td><td>Calculated: share of the 3,144 county 2-bedroom FMRs that are lower than the county's value.</td></tr><tr><td>State hazard statistics (mean score, Relatively High+ counts, highest county, top hazards)</td><td>Calculated from FEMA's county hazard risk scores and ratings; counties without a score for a hazard are excluded from that hazard's state statistic.</td></tr><tr><td>Expected annual loss per resident (comparison section)</td><td>Calculated: total NRI EAL ÷ NRI population (county, state or US).</td></tr><tr><td>Featured county pages (150)</td><td>Selection rule: every state and DC contributes its most populous county, its highest EAL-per-resident county and its highest 2-bedroom FMR county; remaining places are filled by 2024 population.</td></tr></tbody></table></div>
+<h2 id="limits">6. Limits and responsible use</h2>
+<ul>
+  <li><strong>An FMR is not a market rent.</strong> It is a 40th-percentile program benchmark; actual asking rents in a metro can be far above or below it. Counties inside the same HUD FMR area share the same FMR values.</li>
+  <li><strong>County headlines for multi-area counties</strong> use one HUD area (the largest population share), not an average. Read the all-areas table on those county pages before comparing them with neighbours.</li>
+  <li><strong>State and national medians are county-based, not population-weighted.</strong> A state with many small counties can look different from a population-weighted average. The tables say so wherever they appear.</li>
+  <li><strong>NRI is a relative baseline index</strong> built largely from historical loss records, and its overall scores track population and building value. A small county with a high score is not necessarily more dangerous per person, and a low score is not a guarantee. NRI is not a forecast, a regulatory determination, or an insurance rate.</li>
+  <li><strong>Vintage:</strong> FMRs are FY2027, effective October 1, 2026, and may be revised by HUD; NRI is the December 2025 release (v1.20). Both are point-in-time snapshots.</li>
+  <li><strong>Not advice.</strong> Nothing here is legal, financial, insurance, or rental advice.</li>
+</ul>
+<h2 id="updates">7. Update schedule and rebuild</h2>
+<p>HUD publishes a new Fair Market Rent schedule each year before October 1 (and occasionally revises an area during the year); FEMA updates the National Risk Index periodically (this build uses the December 2025 v1.20 release). When a new file is published, the site is rebuilt from the new file with one command — <code>bash build.sh</code> — which downloads the official files, regenerates the dataset, rebuilds every page and runs the integrity checks. Build date: December 25, 2026. Raw source files are not committed to the repository; the scripts fetch them from the official URLs listed below.</p>
+<h2 id="sources">8. Source URLs and licences</h2>
+<ul>
+  <li>HUD, Fair Market Rents (40th Percentile Rents): <a href="https://www.huduser.gov/portal/datasets/fmr.html" rel="noopener">https://www.huduser.gov/portal/datasets/fmr.html</a> · FY2027 county file: <a href="https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx" rel="noopener">https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx</a> · FY2026 revised file: <a href="https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY26_FMRs_revised.xlsx" rel="noopener">https://www.huduser.gov/portal/datasets/fmr/fmr2026/FY26_FMRs_revised.xlsx</a> · FY2027 notice: <a href="https://www.federalregister.gov/documents/2026/09/01/2026-17891" rel="noopener">91 FR 56156</a> · methodology: <a href="https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27-Public-FMR-Methodology.pdf" rel="noopener">FY27-Public-FMR-Methodology.pdf</a>.</li>
+  <li>FEMA, National Risk Index: <a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120" rel="noopener">https://www.fema.gov/about/reports-and-data/openfema/nri/v120</a> · county table: <a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip" rel="noopener">https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip</a> · data dictionary and metadata are included in the zip.</li>
+  <li><strong>Licence:</strong> both datasets are U.S. federal government works in the public domain (HUD website content is generally public domain; FEMA NRI is a U.S. Government work). HUD and FEMA do not endorse this site or anything derived from their data. This site does not use any agency seal or logo and does not imply endorsement.</li>
+</ul>
+<p class="small muted" style="margin-top:22px">Build date December 25, 2026. Data retrieved December 25, 2026. RentRiskAtlas is an independent publication, not affiliated with HUD, FEMA, or any government agency.</p>
+</div></div>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" width="34" height="34"><rect width="64" height="64" rx="14" fill="#0b3b5c"/><path d="M11 32 32 13l21 19" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="35" width="7" height="16" rx="1.5" fill="#7dd3fc"/><rect x="28.5" y="28" width="7" height="23" rx="1.5" fill="#ffffff"/><rect x="39" y="38" width="7" height="13" rx="1.5" fill="#fbbf24"/></svg> RentRiskAtlas</div>
+        <p>Independent, free US county database combining HUD Fair Market Rents with FEMA's National Risk Index — 3,144 counties in 50 states and DC.</p>
+        <p><a href="./">County database</a> · <a href="states/">All states</a> · <a href="counties/">County profiles</a></p>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="about.html">About RentRiskAtlas</a></li>
+          <li><a href="methodology.html">Methodology &amp; sources</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms &amp; disclaimer</a></li>
+          <li><a href="https://github.com/2chil/RentRiskAtlas" rel="noopener">Source &amp; build scripts (GitHub)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Official data</h2>
+        <ul>
+          <li><a href="https://www.huduser.gov/portal/datasets/fmr.html" rel="noopener">HUD Fair Market Rents (huduser.gov)</a></li>
+          <li><a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120" rel="noopener">FEMA National Risk Index</a></li>
+          <li><a href="methodology.html#sources">How the figures are used</a></li>
+          <li><a href="data/counties-full.json">Download dataset (JSON)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Related tools</h2>
+        <ul>
+          <li><a href="https://leaseorbit.runlocaltools.com/" rel="noopener">LeaseOrbit — state lease &amp; notice forms</a></li>
+          <li><a href="https://stormorbit.runlocaltools.com/" rel="noopener">StormOrbit — SWPPP &amp; stormwater logs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p><strong>RentRiskAtlas is an independent, non-governmental data project</strong> published for general information only. It is not affiliated with, endorsed by, or sponsored by the U.S. Department of Housing and Urban Development (HUD), the Federal Emergency Management Agency (FEMA), or any other government agency. Nothing on this site is legal, financial, insurance, or rental advice.</p>
+      <p>This product uses the Federal Emergency Management Agency's National Risk Index dataset but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).</p>
+      <p>Data: HUD FY2027 Fair Market Rents (effective October 1, 2026; HUD file FY27_FMRs.xlsx) and FEMA National Risk Index v1.20 (December 2025; NRI_Table_Counties.csv). Retrieved December 25, 2026. Built 2026-12-25.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

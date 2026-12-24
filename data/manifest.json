@@ -1,0 +1,38 @@
+{
+ "dataset": "US County Rent & Natural Hazard Risk Database",
+ "updated": "2026-12-25",
+ "count": 3144,
+ "fields": [
+  "fips",
+  "name",
+  "stateAbbr",
+  "stateName",
+  "fmr0",
+  "fmr1",
+  "fmr2",
+  "fmr3",
+  "fmr4",
+  "yoy2Pct",
+  "riskScore",
+  "ratingIdx",
+  "eal",
+  "pop2024",
+  "rentPctl",
+  "href"
+ ],
+ "ratings": [
+  "Very Low",
+  "Relatively Low",
+  "Relatively Moderate",
+  "Relatively High",
+  "Very High"
+ ],
+ "shards": [
+  "data/counties-0.json",
+  "data/counties-1.json",
+  "data/counties-2.json",
+  "data/counties-3.json",
+  "data/counties-4.json",
+  "data/counties-5.json"
+ ]
+}

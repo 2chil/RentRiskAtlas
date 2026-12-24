@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US County Rent &amp; Natural Hazard Risk Database | RentRiskAtlas</title>
+<meta name="description" content="Search 3,144 US counties: FY2027 HUD Fair Market Rents (0–4BR), FEMA National Risk Index scores, expected annual loss and 18 hazard ratings. Free, no sign-up.">
+<link rel="canonical" href="https://2chil.github.io/RentRiskAtlas/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b3b5c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RentRiskAtlas">
+<meta property="og:title" content="US County Rent &amp; Natural Hazard Risk Database | RentRiskAtlas">
+<meta property="og:description" content="Search 3,144 US counties: FY2027 HUD Fair Market Rents (0–4BR), FEMA National Risk Index scores, expected annual loss and 18 hazard ratings. Free, no sign-up.">
+<meta property="og:url" content="https://2chil.github.io/RentRiskAtlas/">
+<meta property="og:image" content="https://2chil.github.io/RentRiskAtlas/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "RentRiskAtlas", "alternateName": "US County Rent & Natural Hazard Risk Database", "url": "https://2chil.github.io/RentRiskAtlas/", "description": "Searchable database of HUD Fair Market Rents (FY2027) and FEMA National Risk Index (December 2025) values for 3,144 US counties.", "inLanguage": "en-US"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "US County Rent & Natural Hazard Risk Database (HUD FY2027 FMR + FEMA NRI v1.20)", "description": "County-level Fair Market Rents for 0–4 bedrooms (HUD FY2027, effective October 1, 2026), FY2026 revised comparison, and FEMA National Risk Index (v1.20, December 2025) risk scores, ratings, expected annual loss, social vulnerability, community resilience and 18 hazard scores for 3,144 counties in the 50 US states and DC.", "url": "https://2chil.github.io/RentRiskAtlas/", "version": "2026-12-25", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "isAccessibleForFree": true, "license": "https://www.usa.gov/government-copyright", "creator": {"@type": "Organization", "name": "RentRiskAtlas"}, "publisher": {"@type": "Organization", "name": "RentRiskAtlas"}, "spatialCoverage": {"@type": "Place", "name": "United States"}, "temporalCoverage": "FY2027 (2026-10-01/2027-09-30); FEMA NRI v1.20 (December 2025)", "keywords": ["Fair Market Rent", "HUD FMR", "FEMA National Risk Index", "US counties", "natural hazard risk", "expected annual loss", "rent"], "variableMeasured": [{"@type": "PropertyValue", "name": "Fair Market Rent, 0-bedroom (USD/month)"}, {"@type": "PropertyValue", "name": "Fair Market Rent, 1-bedroom (USD/month)"}, {"@type": "PropertyValue", "name": "Fair Market Rent, 2-bedroom (USD/month)"}, {"@type": "PropertyValue", "name": "Fair Market Rent, 3-bedroom (USD/month)"}, {"@type": "PropertyValue", "name": "Fair Market Rent, 4-bedroom (USD/month)"}, {"@type": "PropertyValue", "name": "FEMA National Risk Index overall risk score (0-100)"}, {"@type": "PropertyValue", "name": "Expected annual loss (USD/year)"}, {"@type": "PropertyValue", "name": "Social vulnerability score"}, {"@type": "PropertyValue", "name": "Community resilience score"}], "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://2chil.github.io/RentRiskAtlas/data/counties-full.json", "name": "Full county dataset (JSON)"}], "citation": ["U.S. Department of Housing and Urban Development, FY 2027 Fair Market Rents, County Level Data (FY27_FMRs.xlsx), effective October 1, 2026, https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx", "Federal Emergency Management Agency, National Risk Index, v1.20 (December 2025), NRI_Table_Counties.csv, https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip"]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="RentRiskAtlas home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" width="34" height="34"><rect width="64" height="64" rx="14" fill="#0b3b5c"/><path d="M11 32 32 13l21 19" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="35" width="7" height="16" rx="1.5" fill="#7dd3fc"/><rect x="28.5" y="28" width="7" height="23" rx="1.5" fill="#ffffff"/><rect x="39" y="38" width="7" height="13" rx="1.5" fill="#fbbf24"/></svg>
+      <span><span class="brand-name">RentRiskAtlas</span><span class="brand-sub">US county rent &amp; hazard data</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="./" aria-current="page">Database</a>
+      <a href="states/">States</a>
+      <a href="counties/">County profiles</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="container">
+    <h1>US County Rent &amp; Natural Hazard Risk Database</h1>
+    <p class="lead">Every county-level HUD Fair Market Rent and FEMA National Risk Index value for the 50 states and DC — in one searchable, comparable database built only from official federal files.</p>
+    <div class="stat-chips">
+      <span class="chip"><strong>3,144</strong> counties &amp; equivalents</span>
+      <span class="chip"><strong>51</strong> state &amp; DC hubs</span>
+      <span class="chip"><strong>18</strong> FEMA hazards</span>
+      <span class="chip"><strong>FY2027</strong> HUD FMR · effective Oct 1, 2026</span>
+      <span class="chip">FEMA NRI <strong>v1.20</strong> · Dec 2025</span>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+<div class="ad-slot" data-ad-slot="home-top" aria-hidden="true"></div></div>
+
+<section class="section" aria-labelledby="explorer-h">
+  <div class="container">
+    <div class="card explorer" id="explorer">
+      <h2 id="explorer-h">Search, filter &amp; compare all 3,144 counties</h2>
+      <p class="hint">Type a county or state name (or a 5-digit FIPS code), filter by state, FEMA risk rating or rent range, then click a column heading to sort. Tick up to four counties to compare them side by side.</p>
+      <div class="controls">
+        <div class="field wide"><label for="ex-q">Search county or state</label><input id="ex-q" type="search" placeholder="e.g. Los Angeles, Maricopa, Texas, 06037" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="ex-state">State</label><select id="ex-state"><option value="">All states &amp; DC</option></select></div>
+        <div class="field"><label for="ex-rating">FEMA risk rating</label><select id="ex-rating"><option value="">All ratings</option></select></div>
+        <div class="field"><label for="ex-sort">Sort by</label><select id="ex-sort"><option value="pop:desc" selected>Population (largest first)</option><option value="r2:desc">2BR FMR (highest first)</option><option value="r2:asc">2BR FMR (lowest first)</option><option value="r1:desc">1BR FMR (highest first)</option><option value="r3:desc">3BR FMR (highest first)</option><option value="yoy:desc">2BR change FY26→27 (largest increase)</option><option value="yoy:asc">2BR change FY26→27 (largest decrease)</option><option value="risk:desc">FEMA risk score (highest first)</option><option value="eal:desc">Expected annual loss (highest first)</option><option value="name:asc">County name (A–Z)</option></select></div>
+      </div>
+      <div class="controls-row2">
+        <div class="field"><label for="ex-min">2BR min ($)</label><input id="ex-min" type="number" inputmode="numeric" min="0" step="50" placeholder="e.g. 1000"></div>
+        <div class="field"><label for="ex-max">2BR max ($)</label><input id="ex-max" type="number" inputmode="numeric" min="0" step="50" placeholder="e.g. 2500"></div>
+        <button type="button" class="btn" id="ex-reset">Reset filters</button>
+      </div>
+      <div class="results-bar">
+        <div class="count" id="ex-status" role="status" aria-live="polite">Loading…</div>
+        <div class="active-filters" id="ex-active"></div>
+      </div>
+      <noscript><div class="callout warn">The county explorer needs JavaScript. You can still browse every <a href="states/">state hub</a> below, or download the <a href="data/counties-full.json">full county dataset (JSON)</a>.</div></noscript>
+      <div class="table-wrap">
+        <table class="data" id="ex-table" aria-label="US counties: HUD Fair Market Rents and FEMA National Risk Index">
+          <thead id="ex-thead"></thead>
+          <tbody id="ex-tbody"><tr><td colspan="13" class="loading" style="padding:24px">Loading county database…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="pager" id="ex-pager"></div>
+      <div class="compare-panel" id="ex-compare"><h3>Compare counties</h3><p class="compare-empty">Tick up to four counties in the table to compare their rents, risk scores and expected annual loss side by side.</p></div>
+      <p class="small muted" style="margin:14px 0 0">FMR = HUD Fair Market Rent for the county's headline HUD FMR area (40th-percentile gross rent benchmark, not asking rent). Risk score = FEMA National Risk Index overall score (0–100). EAL = expected annual loss. “2BR vs FY26” compares with HUD's FY2026 revised schedule. <a href="methodology.html">Read the methodology</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="read-h">
+  <div class="container">
+    <h2 id="read-h">How to read the numbers</h2>
+    <p class="sub">Two federal datasets, two different questions. They are shown side by side without mixing them into a single score.</p>
+    <div class="grid grid-3">
+      <div class="card card-pad"><h3>Fair Market Rent (FMR)</h3><p>HUD's estimate of the <strong>40th-percentile gross rent</strong> (rent plus tenant-paid utilities) for standard-quality units in a HUD FMR area. It sets Housing Choice Voucher payment standards and several program rent ceilings — it is <strong>not</strong> an asking rent, a median or a market average.</p></div>
+      <div class="card card-pad"><h3>National Risk Index (NRI)</h3><p>FEMA's baseline index for <strong>18 natural hazards</strong>, combining expected annual loss, social vulnerability and community resilience into a 0–100 score and five ratings from Very Low to Very High. It is a relative index, not a forecast or an insurance rate.</p></div>
+      <div class="card card-pad"><h3>Comparing counties</h3><p>Outside New England, counties belong to one HUD FMR area. In six New England states HUD publishes town-level rows, so a county that spans several HUD areas uses the area covering the largest share of its population for the headline figures (all sub-areas are listed on the county page). No values are averaged or estimated.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="extremes-h">
+  <div class="container">
+    <h2 id="extremes-h">Extremes at a glance</h2>
+    <p class="sub">Top ten counties in the database for each measure. Links open the county profile where one exists, otherwise the state hub row for that county.</p>
+    <div class="grid grid-2">
+      <div class="card card-pad"><h3>Highest 2-bedroom Fair Market Rent (FY2027)</h3><ol class="rank-list"><li><span class="rk">1</span><span class="nm"><a href="counties/ca-santa-cruz-county.html">Santa Cruz County</a> <span class="st">CA</span></span><span class="val">$4,254</span></li><li><span class="rk">2</span><span class="nm"><a href="states/california.html#c06041">Marin County</a> <span class="st">CA</span></span><span class="val">$3,697</span></li><li><span class="rk">3</span><span class="nm"><a href="states/california.html#c06075">San Francisco County</a> <span class="st">CA</span></span><span class="val">$3,697</span></li><li><span class="rk">4</span><span class="nm"><a href="states/california.html#c06081">San Mateo County</a> <span class="st">CA</span></span><span class="val">$3,697</span></li><li><span class="rk">5</span><span class="nm"><a href="counties/ma-nantucket-county.html">Nantucket County</a> <span class="st">MA</span></span><span class="val">$3,583</span></li><li><span class="rk">6</span><span class="nm"><a href="states/california.html#c06055">Napa County</a> <span class="st">CA</span></span><span class="val">$3,375</span></li><li><span class="rk">7</span><span class="nm"><a href="states/california.html#c06085">Santa Clara County</a> <span class="st">CA</span></span><span class="val">$3,272</span></li><li><span class="rk">8</span><span class="nm"><a href="states/california.html#c06083">Santa Barbara County</a> <span class="st">CA</span></span><span class="val">$3,106</span></li><li><span class="rk">9</span><span class="nm"><a href="counties/ca-orange-county.html">Orange County</a> <span class="st">CA</span></span><span class="val">$3,057</span></li><li><span class="rk">10</span><span class="nm"><a href="states/massachusetts.html#c25009">Essex County</a> <span class="st">MA</span></span><span class="val">$3,008</span></li></ol></div>
+      <div class="card card-pad"><h3>Lowest 2-bedroom Fair Market Rent (FY2027)</h3><ol class="rank-list"><li><span class="rk">1</span><span class="nm"><a href="states/south-carolina.html#c45001">Abbeville County</a> <span class="st">SC</span></span><span class="val">$885</span></li><li><span class="rk">2</span><span class="nm"><a href="states/south-carolina.html#c45005">Allendale County</a> <span class="st">SC</span></span><span class="val">$885</span></li><li><span class="rk">3</span><span class="nm"><a href="states/south-carolina.html#c45021">Cherokee County</a> <span class="st">SC</span></span><span class="val">$885</span></li><li><span class="rk">4</span><span class="nm"><a href="states/south-carolina.html#c45025">Chesterfield County</a> <span class="st">SC</span></span><span class="val">$885</span></li><li><span class="rk">5</span><span class="nm"><a href="states/south-carolina.html#c45027">Clarendon County</a> <span class="st">SC</span></span><span class="val">$885</span></li><li><span class="rk">6</span><span class="nm"><a href="states/south-carolina.html#c45033">Dillon County</a> <span class="st">SC</span></span><span class="val">$885</span></li><li><span class="rk">7</span><span class="nm"><a href="states/south-carolina.html#c45047">Greenwood County</a> <span class="st">SC</span></span><span class="val">$885</span></li><li><span class="rk">8</span><span class="nm"><a href="states/south-carolina.html#c45049">Hampton County</a> <span class="st">SC</span></span><span class="val">$885</span></li><li><span class="rk">9</span><span class="nm"><a href="states/south-carolina.html#c45061">Lee County</a> <span class="st">SC</span></span><span class="val">$885</span></li><li><span class="rk">10</span><span class="nm"><a href="states/south-carolina.html#c45067">Marion County</a> <span class="st">SC</span></span><span class="val">$885</span></li></ol></div>
+      <div class="card card-pad"><h3>Highest FEMA National Risk Index score</h3><ol class="rank-list"><li><span class="rk">1</span><span class="nm"><a href="counties/ca-los-angeles-county.html">Los Angeles County</a> <span class="st">CA · Very High</span></span><span class="val">100.0</span></li><li><span class="rk">2</span><span class="nm"><a href="counties/il-cook-county.html">Cook County</a> <span class="st">IL · Very High</span></span><span class="val">100.0</span></li><li><span class="rk">3</span><span class="nm"><a href="counties/tx-harris-county.html">Harris County</a> <span class="st">TX · Very High</span></span><span class="val">99.9</span></li><li><span class="rk">4</span><span class="nm"><a href="counties/ca-riverside-county.html">Riverside County</a> <span class="st">CA · Very High</span></span><span class="val">99.9</span></li><li><span class="rk">5</span><span class="nm"><a href="counties/az-maricopa-county.html">Maricopa County</a> <span class="st">AZ · Very High</span></span><span class="val">99.9</span></li><li><span class="rk">6</span><span class="nm"><a href="counties/ca-san-bernardino-county.html">San Bernardino County</a> <span class="st">CA · Very High</span></span><span class="val">99.8</span></li><li><span class="rk">7</span><span class="nm"><a href="counties/ca-orange-county.html">Orange County</a> <span class="st">CA · Very High</span></span><span class="val">99.8</span></li><li><span class="rk">8</span><span class="nm"><a href="states/california.html#c06001">Alameda County</a> <span class="st">CA · Very High</span></span><span class="val">99.8</span></li><li><span class="rk">9</span><span class="nm"><a href="states/california.html#c06085">Santa Clara County</a> <span class="st">CA · Very High</span></span><span class="val">99.7</span></li><li><span class="rk">10</span><span class="nm"><a href="counties/ca-san-diego-county.html">San Diego County</a> <span class="st">CA · Very High</span></span><span class="val">99.7</span></li></ol></div>
+      <div class="card card-pad"><h3>Largest 2-bedroom FMR increase, FY2026 → FY2027</h3><ol class="rank-list"><li><span class="rk">1</span><span class="nm"><a href="states/colorado.html#c08057">Jackson County</a> <span class="st">CO</span></span><span class="val"><span class="delta-up">+50.2%</span></span></li><li><span class="rk">2</span><span class="nm"><a href="states/south-dakota.html#c46051">Grant County</a> <span class="st">SD</span></span><span class="val"><span class="delta-up">+26.9%</span></span></li><li><span class="rk">3</span><span class="nm"><a href="states/north-dakota.html#c38061">Mountrail County</a> <span class="st">ND</span></span><span class="val"><span class="delta-up">+26.6%</span></span></li><li><span class="rk">4</span><span class="nm"><a href="states/louisiana.html#c22093">St. James Parish</a> <span class="st">LA</span></span><span class="val"><span class="delta-up">+26.5%</span></span></li><li><span class="rk">5</span><span class="nm"><a href="states/mississippi.html#c28035">Forrest County</a> <span class="st">MS</span></span><span class="val"><span class="delta-up">+25.7%</span></span></li><li><span class="rk">6</span><span class="nm"><a href="states/mississippi.html#c28073">Lamar County</a> <span class="st">MS</span></span><span class="val"><span class="delta-up">+25.7%</span></span></li><li><span class="rk">7</span><span class="nm"><a href="counties/ms-perry-county.html">Perry County</a> <span class="st">MS</span></span><span class="val"><span class="delta-up">+25.7%</span></span></li><li><span class="rk">8</span><span class="nm"><a href="states/colorado.html#c08049">Grand County</a> <span class="st">CO</span></span><span class="val"><span class="delta-up">+25.0%</span></span></li><li><span class="rk">9</span><span class="nm"><a href="states/south-dakota.html#c46107">Potter County</a> <span class="st">SD</span></span><span class="val"><span class="delta-up">+22.3%</span></span></li><li><span class="rk">10</span><span class="nm"><a href="states/missouri.html#c29097">Jasper County</a> <span class="st">MO</span></span><span class="val"><span class="delta-up">+21.8%</span></span></li></ol></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="states-h">
+  <div class="container">
+    <h2 id="states-h">Browse by state</h2>
+    <p class="sub">Each state hub has state median and average rents by bedroom, the highest and lowest rent counties, the highest-risk counties, leading hazards and a renter checklist. <a href="states/">Open the state overview table →</a></p>
+    <div class="state-grid"><a class="state-card" href="states/alabama.html"><span class="st-top"><span class="abbr">AL</span><span>Alabama</span></span><span class="st-meta"><span>67 counties</span><span>2BR median $975</span><span>Risk avg 61.5</span></span></a><a class="state-card" href="states/alaska.html"><span class="st-top"><span class="abbr">AK</span><span>Alaska</span></span><span class="st-meta"><span>30 counties</span><span>2BR median $1,512</span><span>Risk avg 35.2</span></span></a><a class="state-card" href="states/arizona.html"><span class="st-top"><span class="abbr">AZ</span><span>Arizona</span></span><span class="st-meta"><span>15 counties</span><span>2BR median $1,244</span><span>Risk avg 84.5</span></span></a><a class="state-card" href="states/arkansas.html"><span class="st-top"><span class="abbr">AR</span><span>Arkansas</span></span><span class="st-meta"><span>75 counties</span><span>2BR median $909</span><span>Risk avg 55.5</span></span></a><a class="state-card" href="states/california.html"><span class="st-top"><span class="abbr">CA</span><span>California</span></span><span class="st-meta"><span>58 counties</span><span>2BR median $1,725</span><span>Risk avg 88.7</span></span></a><a class="state-card" href="states/colorado.html"><span class="st-top"><span class="abbr">CO</span><span>Colorado</span></span><span class="st-meta"><span>64 counties</span><span>2BR median $1,374</span><span>Risk avg 40.7</span></span></a><a class="state-card" href="states/connecticut.html"><span class="st-top"><span class="abbr">CT</span><span>Connecticut</span></span><span class="st-meta"><span>9 counties</span><span>2BR median $1,933</span><span>Risk avg 87.6</span></span></a><a class="state-card" href="states/delaware.html"><span class="st-top"><span class="abbr">DE</span><span>Delaware</span></span><span class="st-meta"><span>3 counties</span><span>2BR median $1,629</span><span>Risk avg 91.3</span></span></a><a class="state-card" href="states/district-of-columbia.html"><span class="st-top"><span class="abbr">DC</span><span>District of Columbia</span></span><span class="st-meta"><span>1 county</span><span>2BR median $2,438</span><span>Risk avg 97.6</span></span></a><a class="state-card" href="states/florida.html"><span class="st-top"><span class="abbr">FL</span><span>Florida</span></span><span class="st-meta"><span>67 counties</span><span>2BR median $1,474</span><span>Risk avg 75.7</span></span></a><a class="state-card" href="states/georgia.html"><span class="st-top"><span class="abbr">GA</span><span>Georgia</span></span><span class="st-meta"><span>159 counties</span><span>2BR median $1,058</span><span>Risk avg 39.5</span></span></a><a class="state-card" href="states/hawaii.html"><span class="st-top"><span class="abbr">HI</span><span>Hawaii</span></span><span class="st-meta"><span>5 counties</span><span>2BR median $2,326</span><span>Risk avg 75.0</span></span></a><a class="state-card" href="states/idaho.html"><span class="st-top"><span class="abbr">ID</span><span>Idaho</span></span><span class="st-meta"><span>44 counties</span><span>2BR median $1,126</span><span>Risk avg 38.5</span></span></a><a class="state-card" href="states/illinois.html"><span class="st-top"><span class="abbr">IL</span><span>Illinois</span></span><span class="st-meta"><span>102 counties</span><span>2BR median $958</span><span>Risk avg 54.5</span></span></a><a class="state-card" href="states/indiana.html"><span class="st-top"><span class="abbr">IN</span><span>Indiana</span></span><span class="st-meta"><span>92 counties</span><span>2BR median $1,086</span><span>Risk avg 45.5</span></span></a><a class="state-card" href="states/iowa.html"><span class="st-top"><span class="abbr">IA</span><span>Iowa</span></span><span class="st-meta"><span>99 counties</span><span>2BR median $927</span><span>Risk avg 39.7</span></span></a><a class="state-card" href="states/kansas.html"><span class="st-top"><span class="abbr">KS</span><span>Kansas</span></span><span class="st-meta"><span>105 counties</span><span>2BR median $961</span><span>Risk avg 29.9</span></span></a><a class="state-card" href="states/kentucky.html"><span class="st-top"><span class="abbr">KY</span><span>Kentucky</span></span><span class="st-meta"><span>120 counties</span><span>2BR median $925</span><span>Risk avg 44.2</span></span></a><a class="state-card" href="states/louisiana.html"><span class="st-top"><span class="abbr">LA</span><span>Louisiana</span></span><span class="st-meta"><span>64 counties</span><span>2BR median $995</span><span>Risk avg 62.4</span></span></a><a class="state-card" href="states/maine.html"><span class="st-top"><span class="abbr">ME</span><span>Maine</span></span><span class="st-meta"><span>16 counties</span><span>2BR median $1,370</span><span>Risk avg 56.7</span></span></a><a class="state-card" href="states/maryland.html"><span class="st-top"><span class="abbr">MD</span><span>Maryland</span></span><span class="st-meta"><span>24 counties</span><span>2BR median $1,875</span><span>Risk avg 60.2</span></span></a><a class="state-card" href="states/massachusetts.html"><span class="st-top"><span class="abbr">MA</span><span>Massachusetts</span></span><span class="st-meta"><span>14 counties</span><span>2BR median $2,266</span><span>Risk avg 78.8</span></span></a><a class="state-card" href="states/michigan.html"><span class="st-top"><span class="abbr">MI</span><span>Michigan</span></span><span class="st-meta"><span>83 counties</span><span>2BR median $1,085</span><span>Risk avg 49.6</span></span></a><a class="state-card" href="states/minnesota.html"><span class="st-top"><span class="abbr">MN</span><span>Minnesota</span></span><span class="st-meta"><span>87 counties</span><span>2BR median $1,048</span><span>Risk avg 42.4</span></span></a><a class="state-card" href="states/mississippi.html"><span class="st-top"><span class="abbr">MS</span><span>Mississippi</span></span><span class="st-meta"><span>82 counties</span><span>2BR median $905</span><span>Risk avg 50.9</span></span></a><a class="state-card" href="states/missouri.html"><span class="st-top"><span class="abbr">MO</span><span>Missouri</span></span><span class="st-meta"><span>115 counties</span><span>2BR median $962</span><span>Risk avg 50.6</span></span></a><a class="state-card" href="states/montana.html"><span class="st-top"><span class="abbr">MT</span><span>Montana</span></span><span class="st-meta"><span>56 counties</span><span>2BR median $1,310</span><span>Risk avg 33.3</span></span></a><a class="state-card" href="states/nebraska.html"><span class="st-top"><span class="abbr">NE</span><span>Nebraska</span></span><span class="st-meta"><span>93 counties</span><span>2BR median $1,014</span><span>Risk avg 25.8</span></span></a><a class="state-card" href="states/nevada.html"><span class="st-top"><span class="abbr">NV</span><span>Nevada</span></span><span class="st-meta"><span>17 counties</span><span>2BR median $1,327</span><span>Risk avg 46.2</span></span></a><a class="state-card" href="states/new-hampshire.html"><span class="st-top"><span class="abbr">NH</span><span>New Hampshire</span></span><span class="st-meta"><span>10 counties</span><span>2BR median $1,726</span><span>Risk avg 69.9</span></span></a><a class="state-card" href="states/new-jersey.html"><span class="st-top"><span class="abbr">NJ</span><span>New Jersey</span></span><span class="st-meta"><span>21 counties</span><span>2BR median $2,233</span><span>Risk avg 90.8</span></span></a><a class="state-card" href="states/new-mexico.html"><span class="st-top"><span class="abbr">NM</span><span>New Mexico</span></span><span class="st-meta"><span>33 counties</span><span>2BR median $1,063</span><span>Risk avg 58.9</span></span></a><a class="state-card" href="states/new-york.html"><span class="st-top"><span class="abbr">NY</span><span>New York</span></span><span class="st-meta"><span>62 counties</span><span>2BR median $1,385</span><span>Risk avg 69.4</span></span></a><a class="state-card" href="states/north-carolina.html"><span class="st-top"><span class="abbr">NC</span><span>North Carolina</span></span><span class="st-meta"><span>100 counties</span><span>2BR median $1,145</span><span>Risk avg 66.7</span></span></a><a class="state-card" href="states/north-dakota.html"><span class="st-top"><span class="abbr">ND</span><span>North Dakota</span></span><span class="st-meta"><span>53 counties</span><span>2BR median $1,014</span><span>Risk avg 22.2</span></span></a><a class="state-card" href="states/ohio.html"><span class="st-top"><span class="abbr">OH</span><span>Ohio</span></span><span class="st-meta"><span>88 counties</span><span>2BR median $1,048</span><span>Risk avg 55.0</span></span></a><a class="state-card" href="states/oklahoma.html"><span class="st-top"><span class="abbr">OK</span><span>Oklahoma</span></span><span class="st-meta"><span>77 counties</span><span>2BR median $916</span><span>Risk avg 55.5</span></span></a><a class="state-card" href="states/oregon.html"><span class="st-top"><span class="abbr">OR</span><span>Oregon</span></span><span class="st-meta"><span>36 counties</span><span>2BR median $1,324</span><span>Risk avg 63.4</span></span></a><a class="state-card" href="states/pennsylvania.html"><span class="st-top"><span class="abbr">PA</span><span>Pennsylvania</span></span><span class="st-meta"><span>67 counties</span><span>2BR median $1,136</span><span>Risk avg 67.4</span></span></a><a class="state-card" href="states/rhode-island.html"><span class="st-top"><span class="abbr">RI</span><span>Rhode Island</span></span><span class="st-meta"><span>5 counties</span><span>2BR median $1,879</span><span>Risk avg 56.6</span></span></a><a class="state-card" href="states/south-carolina.html"><span class="st-top"><span class="abbr">SC</span><span>South Carolina</span></span><span class="st-meta"><span>46 counties</span><span>2BR median $1,098</span><span>Risk avg 70.7</span></span></a><a class="state-card" href="states/south-dakota.html"><span class="st-top"><span class="abbr">SD</span><span>South Dakota</span></span><span class="st-meta"><span>66 counties</span><span>2BR median $1,033</span><span>Risk avg 26.8</span></span></a><a class="state-card" href="states/tennessee.html"><span class="st-top"><span class="abbr">TN</span><span>Tennessee</span></span><span class="st-meta"><span>95 counties</span><span>2BR median $1,048</span><span>Risk avg 52.5</span></span></a><a class="state-card" href="states/texas.html"><span class="st-top"><span class="abbr">TX</span><span>Texas</span></span><span class="st-meta"><span>254 counties</span><span>2BR median $1,104</span><span>Risk avg 49.0</span></span></a><a class="state-card" href="states/utah.html"><span class="st-top"><span class="abbr">UT</span><span>Utah</span></span><span class="st-meta"><span>29 counties</span><span>2BR median $1,158</span><span>Risk avg 36.2</span></span></a><a class="state-card" href="states/vermont.html"><span class="st-top"><span class="abbr">VT</span><span>Vermont</span></span><span class="st-meta"><span>14 counties</span><span>2BR median $1,570</span><span>Risk avg 36.4</span></span></a><a class="state-card" href="states/virginia.html"><span class="st-top"><span class="abbr">VA</span><span>Virginia</span></span><span class="st-meta"><span>133 counties</span><span>2BR median $1,262</span><span>Risk avg 33.3</span></span></a><a class="state-card" href="states/washington.html"><span class="st-top"><span class="abbr">WA</span><span>Washington</span></span><span class="st-meta"><span>39 counties</span><span>2BR median $1,467</span><span>Risk avg 70.0</span></span></a><a class="state-card" href="states/west-virginia.html"><span class="st-top"><span class="abbr">WV</span><span>West Virginia</span></span><span class="st-meta"><span>55 counties</span><span>2BR median $955</span><span>Risk avg 49.2</span></span></a><a class="state-card" href="states/wisconsin.html"><span class="st-top"><span class="abbr">WI</span><span>Wisconsin</span></span><span class="st-meta"><span>72 counties</span><span>2BR median $1,040</span><span>Risk avg 59.1</span></span></a><a class="state-card" href="states/wyoming.html"><span class="st-top"><span class="abbr">WY</span><span>Wyoming</span></span><span class="st-meta"><span>23 counties</span><span>2BR median $1,016</span><span>Risk avg 37.9</span></span></a></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="trust-h">
+  <div class="container">
+    <div class="card card-pad">
+      <h2 id="trust-h" style="font-size:1.25rem">Built from official files — no estimates</h2>
+      <p class="sub">Every rent and hazard figure on this site is read directly from the two federal files below, matched by 5-digit county FIPS code (3,144 of 3,144 matched, zero missing core values). State and national medians and year-over-year changes are arithmetic aggregates of those county values and are labelled as such.</p>
+      <div class="grid grid-2">
+        <div><h3>HUD Fair Market Rents — FY2027</h3><p class="muted small">U.S. Department of Housing and Urban Development · effective October 1, 2026 · 91 FR 56156. County and New England town rows: 4,764 → 3,144 county-equivalents. <a href="https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx" rel="noopener">FY27_FMRs.xlsx</a> · <a href="https://www.huduser.gov/portal/datasets/fmr.html" rel="noopener">dataset page</a></p></div>
+        <div><h3>FEMA National Risk Index — December 2025 (v1.20)</h3><p class="muted small">Federal Emergency Management Agency · 18 hazards · 3,232 county rows in the file; 3,144 in the 50 states + DC. <a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip" rel="noopener">NRI_Table_Counties.csv</a> · <a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120" rel="noopener">dataset page</a></p></div>
+      </div>
+      <p class="small muted" style="margin:12px 0 0">Retrieved December 25, 2026. RentRiskAtlas is independent and not affiliated with HUD or FEMA. This product uses FEMA's National Risk Index dataset but is not endorsed by FEMA. <a href="methodology.html">Methodology &amp; limitations</a> · <a href="about.html">About</a></p>
+    </div>
+  </div>
+</section>
+
+<div class="container"><div class="ad-slot" data-ad-slot="home-bottom" aria-hidden="true"></div></div>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" width="34" height="34"><rect width="64" height="64" rx="14" fill="#0b3b5c"/><path d="M11 32 32 13l21 19" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="35" width="7" height="16" rx="1.5" fill="#7dd3fc"/><rect x="28.5" y="28" width="7" height="23" rx="1.5" fill="#ffffff"/><rect x="39" y="38" width="7" height="13" rx="1.5" fill="#fbbf24"/></svg> RentRiskAtlas</div>
+        <p>Independent, free US county database combining HUD Fair Market Rents with FEMA's National Risk Index — 3,144 counties in 50 states and DC.</p>
+        <p><a href="./">County database</a> · <a href="states/">All states</a> · <a href="counties/">County profiles</a></p>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="about.html">About RentRiskAtlas</a></li>
+          <li><a href="methodology.html">Methodology &amp; sources</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms &amp; disclaimer</a></li>
+          <li><a href="https://github.com/2chil/RentRiskAtlas" rel="noopener">Source &amp; build scripts (GitHub)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Official data</h2>
+        <ul>
+          <li><a href="https://www.huduser.gov/portal/datasets/fmr.html" rel="noopener">HUD Fair Market Rents (huduser.gov)</a></li>
+          <li><a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120" rel="noopener">FEMA National Risk Index</a></li>
+          <li><a href="methodology.html#sources">How the figures are used</a></li>
+          <li><a href="data/counties-full.json">Download dataset (JSON)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Related tools</h2>
+        <ul>
+          <li><a href="https://leaseorbit.runlocaltools.com/" rel="noopener">LeaseOrbit — state lease &amp; notice forms</a></li>
+          <li><a href="https://stormorbit.runlocaltools.com/" rel="noopener">StormOrbit — SWPPP &amp; stormwater logs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p><strong>RentRiskAtlas is an independent, non-governmental data project</strong> published for general information only. It is not affiliated with, endorsed by, or sponsored by the U.S. Department of Housing and Urban Development (HUD), the Federal Emergency Management Agency (FEMA), or any other government agency. Nothing on this site is legal, financial, insurance, or rental advice.</p>
+      <p>This product uses the Federal Emergency Management Agency's National Risk Index dataset but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).</p>
+      <p>Data: HUD FY2027 Fair Market Rents (effective October 1, 2026; HUD file FY27_FMRs.xlsx) and FEMA National Risk Index v1.20 (December 2025; NRI_Table_Counties.csv). Retrieved December 25, 2026. Built 2026-12-25.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+
+</body>
+</html>

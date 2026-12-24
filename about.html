@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About RentRiskAtlas | US County Rent &amp; Hazard Data Project</title>
+<meta name="description" content="Independent US county database: HUD Fair Market Rents (FY2027) and FEMA National Risk Index (Dec 2025) for 3,144 counties. Not affiliated with HUD or FEMA.">
+<link rel="canonical" href="https://2chil.github.io/RentRiskAtlas/about.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b3b5c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RentRiskAtlas">
+<meta property="og:title" content="About RentRiskAtlas | US County Rent &amp; Hazard Data Project">
+<meta property="og:description" content="Independent US county database: HUD Fair Market Rents (FY2027) and FEMA National Risk Index (Dec 2025) for 3,144 counties. Not affiliated with HUD or FEMA.">
+<meta property="og:url" content="https://2chil.github.io/RentRiskAtlas/about.html">
+<meta property="og:image" content="https://2chil.github.io/RentRiskAtlas/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://2chil.github.io/RentRiskAtlas/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://2chil.github.io/RentRiskAtlas/about.html"}]}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./" aria-label="RentRiskAtlas home">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" width="34" height="34"><rect width="64" height="64" rx="14" fill="#0b3b5c"/><path d="M11 32 32 13l21 19" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="35" width="7" height="16" rx="1.5" fill="#7dd3fc"/><rect x="28.5" y="28" width="7" height="23" rx="1.5" fill="#ffffff"/><rect x="39" y="38" width="7" height="13" rx="1.5" fill="#fbbf24"/></svg>
+      <span><span class="brand-name">RentRiskAtlas</span><span class="brand-sub">US county rent &amp; hazard data</span></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="./">Database</a>
+      <a href="states/">States</a>
+      <a href="counties/">County profiles</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="about.html" aria-current="page">About</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<nav class="breadcrumb" aria-label="Breadcrumb"><div class="container"><ol><li><a href="./">Home</a></li><li><span aria-current="page">About</span></li></ol></div></nav>
+<div class="page-head"><div class="container"><h1>About RentRiskAtlas</h1><p class="lead">A free, independent, searchable database that puts two U.S. federal datasets side by side for every county-level jurisdiction in the 50 states and DC: HUD Fair Market Rents and FEMA's National Risk Index.</p></div></div>
+<div class="container narrow">
+<div class="prose" style="margin-top:18px">
+<h2>What this site is</h2>
+<p>RentRiskAtlas was built to answer two questions a renter, mover, landlord, housing counselor, planner or researcher often has to look up in two different places: <strong>what does HUD consider a fair market rent in this county?</strong> and <strong>how exposed is this county to natural hazards?</strong> The site joins the two by 5-digit county FIPS code — 3,144 counties matched to 3,144 FEMA NRI county records, with zero unmatched — and presents them in a fast searchable table, 51 state summaries and 150 county profiles.</p>
+<h2>What you can do here</h2>
+<ul>
+  <li><strong>Search, filter and compare all 3,144 counties</strong> on the <a href="./">home page</a>: filter by state, FEMA risk rating or 2-bedroom rent range, sort by rent, risk score, expected annual loss or population, and tick up to four counties to compare them side by side.</li>
+  <li><strong>Open a state hub</strong> (50 states + DC) for state median and average rents by bedroom, highest and lowest rent counties, largest year-over-year changes, highest-risk counties, leading hazards and a data-driven renter checklist.</li>
+  <li><strong>Read a county profile</strong> (150 featured counties, at least one per state) with a full HUD FMR table, state and national comparisons, FEMA NRI components, all 18 hazard scores and a checklist tied to that county's top hazards.</li>
+  <li><strong>Download the data</strong> as <a href="data/counties-full.json">JSON</a> (all counties, all fields) or inspect the build scripts in the <a href="https://github.com/2chil/RentRiskAtlas" rel="noopener">GitHub repository</a>.</li>
+</ul>
+<h2>Data at a glance</h2>
+<div class="table-wrap"><table class="data"><thead><tr><th scope="col">Dataset</th><th scope="col">Publisher</th><th scope="col">Vintage</th><th scope="col">What it provides</th></tr></thead><tbody><tr><td><a href="https://www.huduser.gov/portal/datasets/fmr.html" rel="noopener">Fair Market Rents (FMR)</a></td><td>U.S. Department of Housing and Urban Development (HUD), Office of Policy Development and Research</td><td>FY2027, effective October 1, 2026 (file <code>FY27_FMRs.xlsx</code>); FY2026 revised file for comparison</td><td>40th-percentile gross rent for 0–4 bedroom units by HUD FMR area / non-metro county</td></tr><tr><td><a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120" rel="noopener">National Risk Index (NRI)</a></td><td>Federal Emergency Management Agency (FEMA)</td><td>v1.20, December 2025 (<code>NRI_Table_Counties.csv</code>)</td><td>Overall risk score and rating, expected annual loss, social vulnerability, community resilience and 18 hazard scores per county</td></tr></tbody></table></div>
+<h2>What RentRiskAtlas is not</h2>
+<ul>
+  <li><strong>Not a government website.</strong> RentRiskAtlas is an independent publication. It is not affiliated with, endorsed by, or sponsored by HUD, FEMA, or any other government agency. HUD and FEMA logos and seals are not used.</li>
+  <li><strong>Not a market-rent quote.</strong> A Fair Market Rent is HUD's 40th-percentile benchmark used for Housing Choice Voucher payment standards and certain program rent ceilings. It is not an asking rent, a median rent, or a prediction of what any unit will cost.</li>
+  <li><strong>Not a forecast or an insurance rate.</strong> FEMA's National Risk Index is a relative, baseline index built from historical data. It is not a prediction of the next disaster and is not used to set insurance premiums.</li>
+  <li><strong>Not legal, financial, insurance, or rental advice.</strong> Read the <a href="terms.html">terms and disclaimer</a> before relying on any figure.</li>
+</ul>
+<h2>How the site is built</h2>
+<p>Every figure is read directly from the federal source files by Python scripts in the repository — no manual entry, no estimates, no synthetic data. The scripts download the files, aggregate HUD's county and New England town rows to county-equivalents by FIPS code, match them to FEMA's county records, run integrity checks (3,144 of 3,144 counties matched, no missing core values, spot checks against the source files) and generate every page as static HTML plus a sharded JSON search index. If HUD or FEMA publishes a new file, the entire site can be rebuilt with one command. Details: <a href="methodology.html">Methodology &amp; data sources</a>.</p>
+<h2>How to cite</h2>
+<p class="small">RentRiskAtlas (2026). <em>US County Rent &amp; Natural Hazard Risk Database</em> [FY2027 HUD Fair Market Rents; FEMA National Risk Index v1.20, December 2025]. https://2chil.github.io/RentRiskAtlas/</p>
+<p class="small">Primary sources: U.S. Department of Housing and Urban Development, FY 2027 Fair Market Rents, County Level Data (FY27_FMRs.xlsx), effective October 1, 2026, <a href="https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx" rel="noopener">https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx</a>; Federal Emergency Management Agency, National Risk Index v1.20 (December 2025), NRI_Table_Counties.csv, <a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip" rel="noopener">https://www.fema.gov/about/reports-and-data/openfema/nri/v120/NRI_Table_Counties.zip</a>.</p>
+<h2>Corrections and contact</h2>
+<p>Found a value that does not match the source file? Open an issue in the <a href="https://github.com/2chil/RentRiskAtlas" rel="noopener">GitHub repository</a> with the county FIPS code and the source file you checked. The repository also holds the build scripts and the exact file versions used for this build (December 25, 2026).</p>
+<p class="small muted" style="margin-top:22px">Build date: December 25, 2026. Data retrieved: December 25, 2026.</p>
+</div>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" width="34" height="34"><rect width="64" height="64" rx="14" fill="#0b3b5c"/><path d="M11 32 32 13l21 19" stroke="#ffffff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="35" width="7" height="16" rx="1.5" fill="#7dd3fc"/><rect x="28.5" y="28" width="7" height="23" rx="1.5" fill="#ffffff"/><rect x="39" y="38" width="7" height="13" rx="1.5" fill="#fbbf24"/></svg> RentRiskAtlas</div>
+        <p>Independent, free US county database combining HUD Fair Market Rents with FEMA's National Risk Index — 3,144 counties in 50 states and DC.</p>
+        <p><a href="./">County database</a> · <a href="states/">All states</a> · <a href="counties/">County profiles</a></p>
+      </div>
+      <div>
+        <h2>Site</h2>
+        <ul>
+          <li><a href="about.html">About RentRiskAtlas</a></li>
+          <li><a href="methodology.html">Methodology &amp; sources</a></li>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms &amp; disclaimer</a></li>
+          <li><a href="https://github.com/2chil/RentRiskAtlas" rel="noopener">Source &amp; build scripts (GitHub)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Official data</h2>
+        <ul>
+          <li><a href="https://www.huduser.gov/portal/datasets/fmr.html" rel="noopener">HUD Fair Market Rents (huduser.gov)</a></li>
+          <li><a href="https://www.fema.gov/about/reports-and-data/openfema/nri/v120" rel="noopener">FEMA National Risk Index</a></li>
+          <li><a href="methodology.html#sources">How the figures are used</a></li>
+          <li><a href="data/counties-full.json">Download dataset (JSON)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Related tools</h2>
+        <ul>
+          <li><a href="https://leaseorbit.runlocaltools.com/" rel="noopener">LeaseOrbit — state lease &amp; notice forms</a></li>
+          <li><a href="https://stormorbit.runlocaltools.com/" rel="noopener">StormOrbit — SWPPP &amp; stormwater logs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p><strong>RentRiskAtlas is an independent, non-governmental data project</strong> published for general information only. It is not affiliated with, endorsed by, or sponsored by the U.S. Department of Housing and Urban Development (HUD), the Federal Emergency Management Agency (FEMA), or any other government agency. Nothing on this site is legal, financial, insurance, or rental advice.</p>
+      <p>This product uses the Federal Emergency Management Agency's National Risk Index dataset but is not endorsed by FEMA. The Federal Government or FEMA cannot vouch for the data or analyses derived from these data after the data have been retrieved from the Agency's website(s).</p>
+      <p>Data: HUD FY2027 Fair Market Rents (effective October 1, 2026; HUD file FY27_FMRs.xlsx) and FEMA National Risk Index v1.20 (December 2025; NRI_Table_Counties.csv). Retrieved December 25, 2026. Built 2026-12-25.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
