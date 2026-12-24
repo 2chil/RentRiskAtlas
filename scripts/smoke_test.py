@@ -207,7 +207,7 @@ def main():
         check("county: shows NRI score 100.0 and Very High", "100.0" in body and "Very High" in body)
         check("county: shows all 18 hazards", all(h in body for h in ["Avalanche", "Coastal Flooding", "Cold Wave", "Drought", "Earthquake", "Hail", "Heat Wave", "Hurricane", "Ice Storm", "Inland Flooding", "Landslide", "Lightning", "Strong Wind", "Tornado", "Tsunami", "Volcanic Activity", "Wildfire", "Winter Weather"]))
         check("county: LeaseOrbit + StormOrbit links", page.locator('a[href="https://leaseorbit.runlocaltools.com/"]').count() >= 1 and page.locator('a[href="https://stormorbit.runlocaltools.com/"]').count() >= 1)
-        check("county: canonical present", page.locator('link[rel="canonical"]').get_attribute("href") == "https://2chil.github.io/RentRiskAtlas/counties/ca-los-angeles-county.html")
+        check("county: canonical present", page.locator('link[rel="canonical"]').get_attribute("href") == "https://runlocaltools.com/RentRiskAtlas/counties/ca-los-angeles-county.html")
         check("county: JSON-LD BreadcrumbList present", page.locator('script[type="application/ld+json"]').count() >= 1)
         check("county: no console/page errors", len(console_errors) == 0 and len(page_errors) == 0, console_errors[:3] + page_errors[:3])
         page.screenshot(path=os.path.join(SHOTS, "local-county-desktop.png"), full_page=False)

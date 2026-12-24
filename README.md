@@ -1,6 +1,6 @@
 # RentRiskAtlas — US County Rent & Natural Hazard Risk Database
 
-**Live site:** https://2chil.github.io/RentRiskAtlas/
+**Live site:** https://runlocaltools.com/RentRiskAtlas/ (GitHub Pages project site; the legacy `https://2chil.github.io/RentRiskAtlas/` URL 301-redirects here because the account's GitHub Pages custom domain is `runlocaltools.com`)
 
 A static, searchable database that puts two official U.S. federal datasets side by side for every
 county-level jurisdiction in the **50 states and DC (3,144 counties and equivalents)**:
@@ -67,7 +67,7 @@ What it runs:
 | 6 | `scripts/smoke_test.py` | Playwright desktop + mobile test of the explorer and representative pages (58 checks). Run with the env vars noted at the top of the file. |
 
 Environment overrides: `RRATLAS_BUILD_DATE` (default `2026-12-25`), `RRATLAS_SITE_URL`
-(default `https://2chil.github.io/RentRiskAtlas/`).
+(default `https://runlocaltools.com/RentRiskAtlas/`).
 
 Dependencies: Python 3.12, `openpyxl`, `Pillow`, `playwright` (only for the FEMA download fallback
 and the smoke test). See `requirements.txt`.
@@ -113,7 +113,7 @@ index.html  about.html  methodology.html  privacy.html  terms.html  404.html
 ## Citation
 
 RentRiskAtlas (2026). *US County Rent & Natural Hazard Risk Database* [FY2027 HUD Fair Market
-Rents; FEMA National Risk Index v1.20, December 2025]. https://2chil.github.io/RentRiskAtlas/
+Rents; FEMA National Risk Index v1.20, December 2025]. https://runlocaltools.com/RentRiskAtlas/
 
 - U.S. Department of Housing and Urban Development, *FY 2027 Fair Market Rents, County Level Data*
   (`FY27_FMRs.xlsx`), effective October 1, 2026, https://www.huduser.gov/portal/datasets/fmr/fmr2027/FY27_FMRs.xlsx
