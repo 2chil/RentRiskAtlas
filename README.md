@@ -120,10 +120,13 @@ CNAME  .nojekyll  robots.txt  sitemap.xml
 - `scripts/smoke_test.py`: **72 / 72 checks passed** (desktop 1280×900 + mobile 390×844), including GA4
   Consent Mode v2 (default denied, Accept/Decline/update, path-only `page_location` on `?q=` deep
   link), CSP meta, cookie banner, zero console errors and zero page-level horizontal overflow on mobile.
-- `scripts/verify_live.py` (deployed site): **62 / 62 checks passed** — 19 representative pages
-  byte-match the local build at https://runlocaltools.com/RentRiskAtlas/, assets/data/sitemap
-  served, legacy `2chil.github.io/RentRiskAtlas/` 301-redirects to the live URL, HTTP → HTTPS,
-  live explorer loads 3,144 counties and search works with zero console errors.
+- `scripts/verify_live.py` (deployed site): **77 / 77 checks passed** — 19 representative pages
+  byte-match the local build at https://rentriskatlas.runlocaltools.com/, assets/data/sitemap/CNAME
+  served, legacy `runlocaltools.com/RentRiskAtlas/` and `2chil.github.io/RentRiskAtlas/`
+  301-redirect to the live host, HTTP → HTTPS, GA4 tag loader `G-MY6WX80BKC` requested, Consent
+  Mode v2 default denied with path-only `page_location`, consent banner/Cookie settings and
+  Accept → `analytics_storage: granted`, live explorer loads 3,144 counties and search works
+  with zero console errors. Screenshot: `/workspace/browser/rentriskatlas-subdomain-live.png`.
 - Spot checks: Los Angeles County, CA (06037) FY2027 2BR FMR **$2,964**, NRI risk score **100.0
   Very High**, EAL **$7,601,846,373**; Cook County, IL (17031) $2,011 / 100.0 / $2,424,304,449;
   Harris County, TX (48201) $1,497 / 99.9 / $2,217,702,383.
