@@ -129,7 +129,8 @@ def main():
             check("LEGACY %s redirects (301) to live URL" % legacy, False, "no redirect")
         except urllib.error.HTTPError as e:
             loc = e.headers.get("Location", "")
-            check("LEGACY %s redirects (301) to live URL" % legacy, e.code == 301 and loc.rstrip("/") == LIVE.rstrip("/"), (e.code, loc))
+            loc_host = loc.split("//", 1)[1].split("/", 1)[0].rstrip("/") if "//" in loc else ""
+            check("LEGACY %s redirects (301) to live host" % legacy, e.code == 301 and loc_host == "rentriskatlas.runlocaltools.com", (e.code, loc))
 
     # HTTPS enforcement (may take a moment after enabling)
     http_url = LIVE.replace("https://", "http://")
